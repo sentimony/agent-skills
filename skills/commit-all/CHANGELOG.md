@@ -11,6 +11,7 @@ Each heading ends with the repository release that shipped the version.
 ### Changed
 
 1. `push` and `pr` run in the skill itself (new step 8) instead of being handed to `finalize`: an account check through `gh-switch`, `git push` (`-u origin HEAD` for a new branch, never forced), and with `pr` a pull request ready for squash merge, created or with its title and description refreshed. The title is at most 72 characters and describes the whole branch; a single-commit branch keeps the title equal to the commit subject. The `finalize` gate and the stop without `finalize` are removed; waiting for CI, reviews and merging stay outside the skill.
+2. New argument `pr-draft`: `pr` whose new pull request is created as a draft (`gh pr create --draft`), with the same squash-ready title and description. Neither `pr` nor `pr-draft` changes the draft or ready state of an open pull request.
 
 ## [0.0.21] - 2026-11-23 - [0.0.116]
 

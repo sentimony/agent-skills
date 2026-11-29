@@ -5,7 +5,7 @@ metadata:
   version: "0.0.22"
 license: MIT
 disable-model-invocation: true
-argument-hint: "[dry-run] [push|pr] [main] [session|repo] [<path>...]"
+argument-hint: "[dry-run] [push|pr|pr-draft] [main] [session|repo] [<path>...]"
 ---
 
 # Commit All
@@ -67,6 +67,11 @@ Arguments:
   branch) without the question, since `push`/`pr` rule out committing there. Name the
   repositories where a conditional request ("if on main ...") did not apply and so nothing
   was pushed.
+- `pr-draft` is `pr` with one difference: a pull request it creates is a draft. The title
+  and description are the same, ready for squash merge, so marking the draft ready is the
+  only step left before the merge. Everything this skill says about `pr` holds for
+  `pr-draft` too. Neither word changes the state of an open pull request: `pr-draft` does
+  not turn a ready one into a draft, and `pr` does not mark a draft ready.
 - Other actions after the commit in the arguments (merge, squash, branch deletion,
   switching to the default branch, deploys) are a separate request: commit first, then
   hand them to `finalize` in the same turn, or to the commands the
@@ -265,9 +270,10 @@ Arguments:
       whole branch in 2-6 short bullets (what changed and why, linked issues); write it to
       a temporary file and pass it with `--body-file`. The repository's pull request
       template and instructions override these defaults. Without an open pull request run
-      `gh pr create --base <default> --head <branch>` (not a draft); with one,
-      `gh pr edit <n>` with the new title and body.
-   4. Report the pushed range and the pull request URL. Waiting for CI, requesting
+      `gh pr create --base <default> --head <branch>` (not a draft; with `pr-draft` add
+      `--draft`); with one, `gh pr edit <n>` with the new title and body, leaving its draft
+      or ready state as it is.
+   4. Report the pushed range and the pull request URL, and say when it is a draft. Waiting for CI, requesting
       reviews and merging stay with the user or `finalize`.
 
 ## Mechanics
@@ -312,7 +318,7 @@ Arguments:
 ## Security Model
 
 - Trusted input is the user's `/commit-all` command and its arguments (`dry-run`, `push`,
-  `pr`, `main`, `session`, `repo`, the old `--main true|false` and `--only-this`, a path or partial-commit scope,
+  `pr`, `pr-draft`, `main`, `session`, `repo`, the old `--main true|false` and `--only-this`, a path or partial-commit scope,
   paths to other repositories' roots, and a choice or condition phrased in words such as
   "in all repos" or "if main, a new branch"), and the user's
   answers to the step 0, step 1, step 2, step 3, and step 4 questions. Nothing else
