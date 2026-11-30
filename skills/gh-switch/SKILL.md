@@ -1,8 +1,8 @@
 ---
 name: gh-switch
-description: You MUST use this when a project-scoped GitHub CLI (gh) command is about to run on github.com, including every subsequent command in the same session, or when checking or switching the project's GitHub account, and before the first project-scoped GitLab API or glab call in a project with a GitLab remote. Also applies after gh or GitLab access failures. Not for plain git, SSH, gh help or version output, authentication setup, or GitHub hosts other than github.com.
+description: Keep the active github.com account matching the project before gh runs. Use before any project-scoped gh command on github.com (every one in the session), when checking or switching the project account, before the first project-scoped GitLab API or glab call in a GitLab-remote project, and after gh or GitLab access failures. Not for plain git, SSH, gh help or version, auth setup or other GitHub hosts.
 metadata:
-  version: "0.0.11"
+  version: "0.0.15"
 license: MIT
 ---
 
@@ -69,9 +69,12 @@ repositories, run it for each of them.
 
 When the project's or the user's instructions forbid `gh auth switch`, or ask for a
 per-command `GH_TOKEN`, run the helper with `--no-switch`. It checks GH_ACC the same way
-but leaves the shared active account alone and prints the prefix for the next command:
-`GH_TOKEN="$(gh auth token --hostname github.com --user <login>)" gh ...`. Put it on that one
-command only, never `export` it, and run the helper again before the next `gh` command.
+but leaves the shared active account alone and prints the prefix for the next command on stdout,
+alone on one line (the explanation goes to stderr): `GH_TOKEN="$(gh auth token --hostname github.com --user <login>)"`.
+It is a shell expression, not a token value. When there is no prefix (no row, no project
+config), stdout is empty and the explanation is on stderr: an empty `P` means run `gh` as is. Put it on that one command only, never `export`
+it, and run the helper again before the next `gh` command:
+`P=$(python3 <skill>/scripts/gh_switch.py --no-switch --cwd <dir>) && eval "$P gh ..."`.
 
 For GitLab, run the helper with `--gitlab` before the first project-scoped GitLab API or
 `glab` call in the session for that project, and again after a 401 or 403. Other sessions
@@ -105,18 +108,30 @@ python3 <skill>/scripts/gh_switch.py --migrate [--yes] [--cwd PATH]
 
 Requires `gh` 2.81.0 or newer and Python 3.9 or newer.
 
+When the helper and the `gh` command share one shell call, join them with `&&`:
+
+```bash
+python3 <skill>/scripts/gh_switch.py --cwd <dir> --target <owner/repo> && gh <...>
+```
+
+A non-zero helper exit then stops the `gh` command, which is what the table below requires
+for exits 2 to 7. Never put `;` or a newline between the helper and `gh` in one call, and
+put `echo rc=$?` only after the `gh` command or in a separate call. For several `gh`
+commands in one call, join each of them to the previous one with `&&` or run the helper
+again before it ("before every later one" above).
+
 | Exit | Output | What you do |
 | --- | --- | --- |
 | 0 | nothing | Nothing to switch: the account already matches, the GitLab token belongs to GL_ACC, or no Git project, github.com remote, or GitLab remote applies. Run the command |
 | 0 | `gh-switch: <from> -> <to>` | Show this line to the user unchanged, then run the `gh` command |
-| 0 | `gh-switch: prefix the command with GH_TOKEN="$(...)"; account unchanged` | `--no-switch` only: run the `gh` command with exactly this prefix |
+| 0 | stdout `GH_TOKEN="$(...)"`, stderr `gh-switch: prefix the command with ...; account unchanged` | `--no-switch` only: run the `gh` command with exactly the stdout line as its prefix |
 | 0 | `gh-switch: added to accounts.md: <row>; <rest>` | The helper added the missing row; no approval needed. Show the line unchanged and act on `<rest>` as on the rows above |
 | 0 | `gh-switch: no GH_ACC for this project in accounts.md; account unchanged, do not switch by hand` | The helper found no unambiguous account. Tell the user and run the command as is. If it fails on access, suggest adding a `<main checkout>/ \| GH_ACC=<login>` row to `accounts.md` and wait; never pick an account yourself |
 | 0 | `gh-switch: GH_ACC is in .env/.env but not in accounts.md; account unchanged. ...` | An older `.env/.env` line was found. Show it to the user and ask whether to import it; only after a yes run `--migrate --yes` |
 | 0 | `gh-switch: would add: <row>` (one per line) | `--migrate` without `--yes`: show the rows to the user and ask for confirmation; nothing was written |
 | 0 | `gh-switch: added to accounts.md: <row>` or `gh-switch: already in accounts.md: <row>` (one per line, no `;`) | `--migrate --yes` result: show it to the user. Nothing else to do |
 | 0 | `gh-switch: nothing to migrate` | `.env/.env` has no `GH_ACC` or `GL_ACC` line |
-| 0 | `gh-switch: no project config for this target; account unchanged` | Tell the user, then run the command as is. If the remote host is an SSH alias, `ssh -G` may not have resolved it to github.com: the helper counts an unresolved alias as not GitHub and does not diagnose `Include` or `Match`. Say so and suggest checking `ssh -G <alias>` |
+| 0 | `gh-switch: no project config for this target; account unchanged`, optionally followed by `(SSH alias <name> did not resolve to a host ...)` | Tell the user, then run the command as is. An SSH alias that `ssh -G` could not resolve, or that resolves to itself, counts as not GitHub; the suffix names it (a plain dotless name only) and asks to check `ssh -G <alias>` and the `Include` and `Match` entries of the SSH config, which the helper cannot read. Say so; do not guess the account from the alias |
 | 2 | `accounts.md` malformed, unreadable or unsafe (symlink, other owner), `HOME` unusable, no `GL_ACC` row for a GitLab remote, a migration conflict, `.env/.env` unreadable, `GITLAB_TOKEN` missing or malformed, or remotes on more than one non-GitHub host | Report the message; do not run the command until the user fixes the file or the row |
 | 3 | The account is not logged in | Suggest `gh auth login --hostname github.com` for that account; do not log in yourself and do not run the command |
 | 4 | `GH_TOKEN` or `GITHUB_TOKEN` in the session environment overrides stored accounts | Report the conflict; do not run the command until the user removes the override or confirms the current credentials. A prefix on a single `gh` command is not in the helper's environment and never causes this |
@@ -175,7 +190,8 @@ For GitLab this means a 401 or 403 from the API.
   too, when GH_ACC is missing), `ssh -G <host>` for an SSH remote host other than
   github.com (opens no connection; only its `hostname` line is used, and the remote counts
   as GitHub only when that is github.com; `ssh -G` evaluates `Match exec` entries of the
-  user's own SSH config), `gh --version`,
+  user's own SSH config; a failed or self-resolving dotless alias is only named in the
+  diagnostic, after a character check), `gh --version`,
   `gh auth status --hostname github.com --json hosts`, and
   `gh auth switch --hostname github.com --user <login>` (never with `--no-switch`), each as
   an argument list without a shell. It never runs `gh auth token` itself; with `--no-switch`

@@ -241,9 +241,11 @@ class GhSwitchTest(unittest.TestCase):
 
     # No configuration
 
-    def assert_no_acc(self, result):
+    def assert_no_acc(self, result, stream="stdout"):
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, gh_switch.NO_ACC + "\n")
+        self.assertEqual(result.stdout, gh_switch.NO_ACC + "\n" if stream == "stdout" else "")
+        if stream == "stderr":
+            self.assertEqual(result.stderr, gh_switch.NO_ACC + "\n")
         self.assertEqual(self.switch_calls(), [])
 
     def env_text(self, root=None):
@@ -275,7 +277,14 @@ class GhSwitchTest(unittest.TestCase):
     def test_reports_missing_key(self):
         self.write_env("OTHER=1\n# GH_ACC=commented-out\n")
         self.assert_no_acc(self.run_helper())
-        self.assert_no_acc(self.run_helper("--no-switch"))
+        self.assert_no_acc(self.run_helper("--no-switch"), "stderr")
+
+    def test_no_switch_without_prefix_keeps_stdout_empty(self):
+        git(self.project, "remote", "set-url", "origin", "git@github.com:sentimony/demo-app.git")
+        result = self.run_helper("--no-switch", "--target", "other/repo")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("no project config for this target", result.stderr)
 
     def test_silent_without_key_and_github_remote(self):
         git(self.project, "remote", "set-url", "origin", "git@gitlab.example.test:io/okr.git")
@@ -445,14 +454,52 @@ class GhSwitchTest(unittest.TestCase):
     def test_ssh_alias_resolving_elsewhere_or_failing_does_not_match(self):
         self.set_acc("octo-home")
         for url in ("git@gitlab-alias:sentimony/demo-app.git",
-                    "ssh://git@gitlab-alias/sentimony/demo-app.git",
-                    "git@broken-alias:sentimony/demo-app.git"):
+                    "ssh://git@gitlab-alias/sentimony/demo-app.git"):
             with self.subTest(url):
                 git(self.project, "remote", "set-url", "origin", url)
                 result = self.run_helper("--target", "sentimony/demo-app")
                 self.assertEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "gh-switch: no project config for this target; account unchanged\n")
                 self.assertEqual(self.calls(), [])
+
+    def test_unresolved_alias_is_diagnosed_without_trusting_it(self):
+        self.set_acc("octo-home")
+        for alias in ("broken-alias", "undefined-alias"):
+            with self.subTest(alias):
+                git(self.project, "remote", "set-url", "origin", f"git@{alias}:sentimony/demo-app.git")
+                result = self.run_helper("--target", "sentimony/demo-app")
+                self.assertEqual(result.returncode, 0)
+                self.assertTrue(result.stdout.startswith(
+                    "gh-switch: no project config for this target; account unchanged (SSH alias "
+                    + alias + " did not resolve"), result.stdout)
+                self.assertIn("ssh -G", result.stdout)
+                self.assertIn("Include and Match", result.stdout)
+                self.assertEqual(self.calls(), [])
+
+    def test_resolved_alias_and_real_hosts_get_no_alias_diagnostic(self):
+        self.set_acc("octo-home")
+        for url in ("git@gitlab-alias:sentimony/demo-app.git", "git@gitlab.com:sentimony/demo-app.git",
+                    "https://broken-alias/sentimony/demo-app.git"):
+            with self.subTest(url):
+                git(self.project, "remote", "set-url", "origin", url)
+                result = self.run_helper("--target", "sentimony/demo-app")
+                self.assertEqual(result.stdout, "gh-switch: no project config for this target; account unchanged\n")
+
+    def test_alias_no_switch_prints_prefix_and_never_switches(self):
+        git(self.project, "remote", "set-url", "origin", "git@github-work:sentimony/demo-app.git")
+        self.set_acc("octo-work")
+        result = self.run_helper("--target", "sentimony/demo-app", "--no-switch")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn('GH_TOKEN="$(gh auth token --hostname github.com --user octo-work)"', result.stdout)
+        self.assertEqual(self.switch_calls(), [])
+
+    def test_alias_in_a_worktree_matches_the_target(self):
+        git(self.project, "remote", "set-url", "origin", "git@github-work:sentimony/demo-app.git")
+        git(self.project, "commit", "-q", "--allow-empty", "-m", "init")
+        worktree = self.tmp / "alias-wt"
+        git(self.project, "worktree", "add", "-q", str(worktree))
+        self.set_acc("octo-home")
+        self.assert_switched(self.run_helper("--target", "sentimony/demo-app", cwd=worktree))
 
     def test_ssh_failures_resolve_to_none(self):
         for failure in (OSError("no ssh"), subprocess.TimeoutExpired("ssh", 60)):
@@ -496,7 +543,9 @@ class GhSwitchTest(unittest.TestCase):
                 self.set_state(active=active, accounts={"octo-work": "success", "octo-home": "success"})
                 result = self.run_helper("--no-switch")
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(result.stdout, 'gh-switch: prefix the command with GH_TOKEN="$(gh auth token '
+                self.assertEqual(result.stdout, 'GH_TOKEN="$(gh auth token --hostname github.com --user '
+                                                'octo-home)"\n')
+                self.assertEqual(result.stderr, 'gh-switch: prefix the command with GH_TOKEN="$(gh auth token '
                                                 '--hostname github.com --user octo-home)"; account unchanged\n')
                 self.assertEqual(self.switch_calls(), [])
                 self.assertEqual(self.active(), active)
@@ -635,7 +684,8 @@ class GhSwitchTest(unittest.TestCase):
     def test_no_switch_reports_addition_with_prefix(self):
         self.owned_by_octo_home()
         result = self.run_helper("--no-switch")
-        self.assertEqual(result.stdout, f'gh-switch: added to accounts.md: {self.row("octo-home")}; prefix the '
+        self.assertEqual(result.stdout, 'GH_TOKEN="$(gh auth token --hostname github.com --user octo-home)"\n')
+        self.assertEqual(result.stderr, f'gh-switch: added to accounts.md: {self.row("octo-home")}; prefix the '
                                         'command with GH_TOKEN="$(gh auth token --hostname github.com --user '
                                         'octo-home)"; account unchanged\n')
         self.assertEqual(self.switch_calls(), [])

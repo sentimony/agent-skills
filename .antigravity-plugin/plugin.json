@@ -1,0 +1,44 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "skills",
+  "version": "0.0.116",
+  "description": "A collection of agent skills for Claude Code, Codex and other AI coding agents.",
+  "author": {
+    "name": "Ihor Orlovskyi",
+    "email": "ihororlovskyi@gmail.com",
+    "url": "https://github.com/sentimony"
+  },
+  "homepage": "https://skills.sh/sentimony/skills",
+  "repository": "https://github.com/sentimony/skills",
+  "keywords": [
+    "development",
+    "engineering",
+    "workflows",
+    "planning",
+    "code-review",
+    "debugging",
+    "tdd",
+    "git",
+    "best-practices",
+    "writing",
+    "prose",
+    "agent-skills",
+    "evals",
+    "echarts",
+    "charts",
+    "data-visualization",
+    "frontend",
+    "typescript",
+    "vitest",
+    "testing",
+    "agent-context",
+    "security"
+  ],
+  "displayName": "Sentimony Skills",
+  "suggestedPrompts": [
+    "Help me plan this feature before we write code.",
+    "Find the root cause of this failing test.",
+    "Audit this repository's AGENTS.md."
+  ],
+  "category": "Developer Tools"
+}

@@ -6,6 +6,53 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.19] - 2026-11-16 - [0.0.114]
+
+### Changed
+
+- Mentions of renamed skills updated (`branch-finish` to `finalize`, `frontend-crafting` to `frontend-craft`, `plan-execution` to `implement`, `plan-orchestration` to `subagents-implement`, `review-request` to `request-review`, `review-resolution` to `received-review`, `verification-gate` to `verify-gate`, `web-debug` to `playwright-debug`, `debugging` to `debug`); no other change.
+
+## [0.0.18] - 2026-11-15 - [0.0.113]
+
+### Changed
+
+- `dispatch-and-briefs.md` no longer names "three or four" balanced domains next to "Never hardcode a number"; the earlier fix had covered `SKILL.md` only (20260915-1939).
+
+## [0.0.17] - 2026-11-13 - [0.0.110]
+
+### Changed
+
+- Flat layout: reference files moved next to SKILL.md; no content change.
+
+## [0.0.16] - 2026-11-13 - [0.0.109]
+
+### Changed
+
+- An ordering constraint found only at integration is treated as a newly discovered
+  dependency for later waves, not as a retrospective "they were not independent" (small-fixes
+  batch 20260915-1939, parallel-agents item 2).
+
+## [0.0.15] - 2026-11-13 - [0.0.106]
+
+### Changed
+
+- Description rewritten as a thesis plus "Use when ..." without "You MUST", at a lower token cost; triggers unchanged.
+
+## [0.0.14] - 2026-11-12 - [0.0.104]
+
+### Changed
+
+- Roles with both skill names where the text still named one skill: the plan owner
+  (`implement` or `plan-orchestration`) in section 1 and the Security Model, `cr-request`
+  next to `review-request`, `finalize` next to `branch-finish` (20261022-0252).
+- A corpus brief states the reading mode of every source (enumerated, metadata scan,
+  excerpt, full read, substantive analysis); results list expected, covered and uncovered
+  sources and return coverage gaps whatever the transport status; five coverage scenarios
+  (20261104-1703).
+- New section 3a "Read-only wave" skips sections 5-7 for read-only units on one snapshot
+  and lets a caller skill with a single read-only child skip the wave; the cost gate
+  multiplies width by the result budget (20261022-0251).
+
 ## [0.0.13] - 2026-11-07 - [0.0.102]
 
 ### Changed

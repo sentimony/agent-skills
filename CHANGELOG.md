@@ -6,6 +6,154 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.116] - 2026-11-23
+
+### Changed
+
+1. `gh-switch` 0.0.15: `--no-switch` prints the `GH_TOKEN="$(...)"` prefix alone on stdout and the explanation on stderr (ihororlovskyi/skills-aiassist#105).
+2. `commit-all` 0.0.21: bare-word arguments `main`, `session`, `repo` with the old flags still accepted for one version, a squash-merged branch check, a foreign untracked file rule, and `push`/`pr` without `finalize` (ihororlovskyi/skills-aiassist#124, #108, #136, #145).
+3. `maintain-agents-md` 0.0.27: reflow never starts a line with a list marker, separate diffs for content and reflow, and the scope of approval given on the Phase 4 report (ihororlovskyi/skills-aiassist#106, #138).
+4. `plan-craft` 0.0.31: a task that deletes or moves an artifact names its consumers (ihororlovskyi/skills-aiassist#109).
+5. `session-learnings` 0.0.19: a cause is verified against logs or code, otherwise confidence is `medium` (ihororlovskyi/skills-aiassist#122).
+6. `implement` 0.0.24: aggregate gate coverage check and the execution record after a merge into a protected branch (ihororlovskyi/skills-aiassist#84, #85).
+
+## [0.0.115] - 2026-11-21
+
+### Changed
+
+1. `md-preview` is renamed back to `doc-preview` 0.0.12 by directory rename, with no other content change; `md-preview` moves to the `Deprecated` group. State, marker and temp-directory names (`doc-preview-<uid>`, `.doc-preview-root`) kept the old name all along and are unchanged.
+2. Mentions of the renamed skill are updated in `implement` 0.0.23, `plan-craft` 0.0.30, `scope-triage` 0.0.21 and `subagents-implement` 0.0.26.
+
+## [0.0.114] - 2026-11-16
+
+### Changed
+
+1. Fourteen skills are renamed by directory rename, with a patch bump each and no other content change (except that `implement` and `subagents-implement` accept a recorded `plan-execution` or `plan-orchestration` execution mode as their earlier name): `agent-instructions` to `maintain-agents-md` 0.0.26, `plan-crafting` to `plan-craft` 0.0.29, `plan-execution` to `implement` 0.0.22, `plan-orchestration` to `subagents-implement` 0.0.25, `debugging` to `debug` 0.0.23, `review-request` to `request-review` 0.0.16, `review-resolution` to `received-review` 0.0.20, `verification-gate` to `verify-gate` 0.0.16, `branch-finish` to `finalize` 0.0.23, `doc-preview` to `md-preview` 0.0.11, `prose-crafting` to `prose-craft` 0.0.13, `frontend-crafting` to `frontend-craft` 0.0.17, `web-debug` to `playwright-debug` 0.0.20, `webapp-debugger` to `agent-browser-debug` 0.0.11. `plan-craft`, `implement` and `finalize` share their names with skills of the `agentflow` plugin; skill texts that mention both name the plugin. State, marker and temp-directory names recorded under the old names (for example `~/.sentimony/skills/plan-orchestration/` and `doc-preview-<uid>`) are unchanged.
+2. Mentions of the renamed skills are updated in `commit-all` 0.0.20, `cross-review` 0.0.19, `echarts` 0.0.22, `negafix` 0.0.17, `parallel-agents` 0.0.19, `scope-triage` 0.0.20, `secret-hygiene` 0.0.9, `session-learnings` 0.0.18, `skill-crafting` 0.0.15, `tdd` 0.0.19 and `worktree-isolation` 0.0.17.
+3. `skills.sh.json` follows the `agentflow` format: the "Skills" group lists every skill in README order, and the last group is `Deprecated` (it replaces `Renamed skills`) with every earlier name, `old → new`. CI and `scripts/check_plugin_layout.py` read the new title.
+4. `README.md` is reduced to the install commands, a numbered skill table and the workflow line; the plugin description in the three manifests is the same short sentence. `AGENTS.md` records the rename and `skills.sh.json` rules.
+
+## [0.0.113] - 2026-11-15
+
+### Changed
+
+1. `transfer-context` 0.0.13: one threshold mode. Tokens decide the usage level (defaults 100000, 125000 and 150000 whether or not the window is known); `percent` is informational, and a percentage flag or config value stays accepted, converted to tokens against a known window (20261106-1735, point 4).
+2. `webapp-debugger` 0.0.10: screenshots are written only to an absolute path outside the repository, and the report lists those paths (20261026-2027).
+3. `plan-orchestration` 0.0.24: the six-row final matrix is the default set and `verification-gate` owns the final applicable matrix, as in `plan-execution`. `parallel-agents` 0.0.18: `dispatch-and-briefs.md` no longer anchors the width on "three or four" domains (remaining items of 20260915-1939).
+4. `session-learnings` 0.0.17: the `description` and introduction stand alone and name the `agentflow` chain only as an optional caller when installed.
+5. `AGENTS.md` states that a plan or spec improving one of this repository's skills contains a `skill-tuning` task for that skill.
+
+## [0.0.112] - 2026-11-15
+
+### Added
+
+1. `transfer-context` 0.0.12 moved here from the `cross-agent` plugin (`sentimony/cross-agent` v0.0.11, skill 0.0.11) and `session-learnings` 0.0.16 from the `agentflow` plugin (`sentimony/agentic-workflow` v0.0.30, skill 0.0.15). Both go to the "Skills" group of `skills.sh.json`; the source plugins drop them in their next releases and `sentimony/marketplace` pins the three new tags together. `transfer-context` keeps looking for the `cross-agent` launcher next to the skill and records `not_captured` without it; `session-learnings` treats the `agentflow` chain as optional context.
+
+### Changed
+
+1. `agent-instructions` 0.0.25: `instruction_refs.py` resolves a path that the root does not hold in the clone `repositories/<owner>/<repo>` named in the same list item or paragraph, and reports a path found in exactly one clone as `skipped (external repo: <clone>)`; Phase 2 says what to do without the script (20261114-0447).
+2. `gh-switch` 0.0.14: the helper and `gh` are joined with `&&` in one call, never `;` or a newline (20261114-0448).
+3. `cross-review` 0.0.18: every dispositions row names its author (`host`, or `owner` with a date and words); the runner rejects rows without one, the briefs forbid attributing `host` decisions to the owner, and the round report names host-rejected findings (20261112-1757). The plan targeted 0.0.19, but the skill stood at 0.0.17 and this release changes it once.
+4. `plan-orchestration` 0.0.23: a rule for skipping the task review and proportional state (20261003-0944). `plan-crafting` 0.0.28: explicit RED and GREEN steps only for self-contained plans (remainder of 20260915-1939; its `scope-triage`, `skill-crafting` and `dashfix` items were already present).
+5. CI rejects an unquoted `argument-hint` that starts with `[` and now has tests for the whole `argument-hint` check (20261003-1418, `skills` part).
+
+## [0.0.111] - 2026-11-13
+
+### Changed
+
+1. Flat layout for the 12 remaining skills that still had `references/`: every file moved next to `SKILL.md` and the empty directory removed, with links and path mentions updated and no other content change. `scripts/` stays. Each skill gets a patch bump and its own changelog entry: `agent-instructions` (7 files), `branch-finish` (5 files), `commit-all` (1), `cross-review` (3 files), `dashfix` (4 files), `negafix` (2 files), `plan-orchestration` (5 files), `skill-crafting` (2 files), `typescript` (6 files), `vitest` (1), `web-debug` (1), `worktree-isolation` (4 files). Test and script paths follow the move in `agent-instructions` (`test_contract.py`) and `dashfix` (`test_commit_guard.py`, `dashfix-commit-guard` header); `worktree-isolation/workspace-detection.md` names `scripts/inspect_workspace.py`.
+
+## [0.0.110] - 2026-11-13
+
+### Changed
+
+1. Flat layout for the 13 skills that have no `scripts/` directory: every file of `references/` moved next to `SKILL.md` and the empty directory removed, with links and path mentions updated and no other content change (the second wave after the `cross-agent` pilot). Each skill gets a patch bump and its own changelog entry: `debugging` (2 files), `echarts` (1), `frontend-crafting` (8), `parallel-agents` (4), `plan-crafting` (1), `plan-execution` (4), `prose-crafting` (6), `review-request` (3), `review-resolution` (3), `scope-triage` (2), `secret-hygiene` (3), `tdd` (2), `verification-gate` (4). Mentions of `review-request/references/reviewer-brief.md` in `cross-review` briefs now name `review-request/reviewer-brief.md`, and `cross-review` 0.0.16 follows that path.
+
+## [0.0.109] - 2026-11-13
+
+### Changed
+
+1. `commit-all` 0.0.18 starts only through `/commit-all` (`disable-model-invocation: true`, `agents/openai.yaml` with `allow_implicit_invocation: false`), gains `push` and `pr` handoffs (to `finalize` or `branch-finish`, never run by the skill), `--only-this session|repo`, several repository paths, repositories with only foreign changes, linked-worktree units, preconditions named before the step 0 question, and a stop for a foreign revert of a recent commit; a session file missing from `origin/<default>` is moved to a new branch through a separate worktree (`references/branch-transfer.md`).
+2. `agent-instructions` 0.0.23 keeps the effective Codex limit of a trusted project apart from the default-limit compatibility budget, adds the read-only `scripts/instruction_refs.py` path and command check, a Phase 5 size preflight on a temporary copy (`references/proposal-preflight.md`), whole-paragraph reflow with a word-diff proof (`references/paragraph-reflow.md`), and offers the personal-repository declaration when the local limit exceeds the default.
+3. `web-debug` 0.0.18 adds a "Network mocking" section and lets the port check skip the server log; `webapp-debugger` 0.0.9 adds user-browser work over CDP with `--pin-tab`, deployed apps behind an access gateway (headers on every `open`, read-only), long `eval` through `--stdin`, and an opt-in persistent profile; `gh-switch` 0.0.13 names an SSH alias that `ssh -G` cannot resolve.
+4. `review-resolution` 0.0.18 allows one read-only `gh api` or `gh pr view` fetch of the review source for a URL argument (Security Model updated).
+5. `parallel-agents` 0.0.16: an ordering constraint found only at integration is a newly discovered dependency for later waves (small-fixes batch `20260915-1939`).
+
+## [0.0.108] - 2026-11-13
+
+### Changed
+
+1. Descriptions of `doc-preview` 0.0.10, `echarts` 0.0.20, `frontend-crafting` 0.0.15, `web-debug` 0.0.17 and `webapp-debugger` 0.0.8 are rewritten as a thesis plus "Use when ..." without "You MUST" (`skl cost`, chars/3, name plus description: 586 to 545 tokens for the five skills). Trigger conditions and neighbor routing are kept.
+
+## [0.0.107] - 2026-11-13
+
+### Changed
+
+1. Descriptions of `agent-instructions` 0.0.22, `skill-crafting` 0.0.13, `commit-all` 0.0.17,
+   `gh-switch` 0.0.12, `debugging` 0.0.21, `tdd` 0.0.17, `typescript` 0.0.23 and `vitest`
+   0.0.18 are rewritten as a thesis plus "Use when ..." without "You MUST"
+   (`skl cost`, chars/3, name plus description: 938 to 797 tokens for the eight skills).
+   Trigger conditions and neighbor routing are kept. `commit-all` changes only its description.
+
+## [0.0.106] - 2026-11-13
+
+### Changed
+
+1. Descriptions of `plan-crafting` 0.0.26, `plan-execution` 0.0.20, `plan-orchestration`
+   0.0.21, `scope-triage` 0.0.18, `parallel-agents` 0.0.15, `worktree-isolation` 0.0.15 and
+   `branch-finish` 0.0.21 are rewritten as a thesis plus "Use when ..." without "You MUST"
+   (`skl cost`, chars/3, name plus description: 671 to 615 tokens for the seven skills).
+   Trigger conditions and neighbor routing are kept.
+
+## [0.0.105] - 2026-11-13
+
+### Changed
+
+1. Descriptions of `verification-gate` 0.0.14, `secret-hygiene` 0.0.7, `dashfix` 0.0.19,
+   `negafix` 0.0.15, `prose-crafting` 0.0.11, `review-request` 0.0.14, `review-resolution`
+   0.0.17 and `cross-review` 0.0.15 are rewritten as a thesis plus "Use when ..." without
+   "You MUST", at a lower token cost (`skl cost`, chars/3, name plus description: 894 to
+   736 tokens for the eight skills). Trigger conditions and neighbor routing are kept.
+
+## [0.0.104] - 2026-11-12
+
+### Changed
+
+1. `doc-preview` 0.0.9: bare `<sup>`, `<sub>`, `<kbd>` and `<br>` tags without attributes
+   render as markup; any other raw HTML is still displayed as text. Previews get mirror
+   paths, table of contents, links between Markdown files, folder indexes and a favicon;
+   JSON, YAML, TOML, CSV and text files are supported; JSON, YAML and TOML are highlighted
+   by a built-in tokenizer (no highlight.js). `<details>` and `<summary>` render as
+   accordions. The reply shows the preview address as a Markdown link with short text.
+2. `parallel-agents` 0.0.14: roles with both skill names, source-coverage levels for corpus
+   research, read-only wave shortcut.
+3. `debugging` 0.0.20: agentflow counterparts in the boundaries table; route for live hangs
+   and blocked processes. `worktree-isolation` 0.0.14: agentflow counterparts in the
+   remaining prose.
+4. `branch-finish` 0.0.20: base checked out in another worktree. `plan-orchestration` 0.0.20:
+   project plan-closing rule.
+5. `typescript` 0.0.22: narrowing `as <Type>` casts in the audit.
+6. `scope-triage` 0.0.17, `plan-crafting` 0.0.25 and `agent-instructions` 0.0.21: dated
+   artifact names `YYMMDDTHHMM-<name>.md`.
+
+## [0.0.103] - 2026-11-10
+
+### Changed
+
+1. The three platform manifests are back (`.claude-plugin/`, `.codex-plugin/`,
+   `.antigravity-plugin/` `plugin.json`) in the standard layout, and the root
+   `plugin.json` is removed. In Claude Code 2.1.322 a `git-subdir` marketplace source with
+   `path: "."` installs only the repository's top-level files, so the marketplace pins the
+   plugin with a `url` source. `check_plugin_layout.py` requires the three manifests and
+   rejects a root one; the CI Unicode scan covers the three directories.
+2. `agent-instructions` 0.0.20, `dashfix` 0.0.18, `prose-crafting` 0.0.10, `echarts` 0.0.19,
+   `typescript` 0.0.21 and `vitest` 0.0.17: `argument-hint: "[audit]"` and the sentence that
+   names the `audit` word.
+3. `agent-instructions` 0.0.20: inbound-reference search before moving a section, and
+   delegated read-only readers whose findings the host verifies.
+4. `commit-all` 0.0.16: snapshot check before the commit, and stops for a foreign plan
+   journal hunk and a suspicious foreign hunk.
+
 ## [0.0.102] - 2026-11-07
 
 ### Changed

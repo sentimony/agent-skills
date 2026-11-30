@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.15] - 2026-11-23 - [0.0.116]
+
+### Changed
+
+1. `--no-switch` prints the prefix `GH_TOKEN="$(gh auth token ...)"` alone on stdout and the explanation on stderr, and with no prefix to print (no row, no project config) stdout stays empty and the explanation goes to stderr; `SKILL.md` gives a working `P=$(...) && eval "$P gh ..."` example and says the prefix is a shell expression, not a token value; the tests check both streams (ihororlovskyi/skills-aiassist#105).
+
+## [0.0.14] - 2026-11-15 - [0.0.112]
+
+### Changed
+
+- "Run the helper" gives the one-call form `gh_switch.py ... && gh ...`, forbids `;` or a newline between the helper and `gh` in one call, and requires each further `gh` in the call to be joined with `&&` or preceded by its own helper run (20261114-0448).
+
+## [0.0.13] - 2026-11-13 - [0.0.109]
+
+### Changed
+
+- The "no project config for this target" line now names an SSH alias that `ssh -G` could not resolve (or that resolves to itself) and points at `ssh -G <alias>` and the `Include` and `Match` entries of the SSH config.
+
+### Added
+
+- Regression tests for unresolved aliases, aliases that must not be diagnosed, `--no-switch` with an alias remote (no `gh auth switch`), and an alias remote in a worktree.
+
+## [0.0.12] - 2026-11-13 - [0.0.107]
+
+### Changed
+
+- Description rewritten as a thesis plus "Use when ..." without "You MUST", at a lower token cost; triggers unchanged.
+
 ## [0.0.11] - 2026-11-07 - [0.0.101]
 
 ### Changed

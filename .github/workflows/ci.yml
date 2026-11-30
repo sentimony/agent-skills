@@ -23,7 +23,7 @@ jobs:
           errors = []
           catalog = json.loads(pathlib.Path("skills.sh.json").read_text(encoding="utf-8"))
           renamed = {name for group in catalog["groupings"]
-                     if group.get("title") == "Renamed skills" for name in group["skills"]}
+                     if group.get("title") == "Deprecated" for name in group["skills"]}
           for name in sorted(renamed):
               if pathlib.Path("skills", name).exists():
                   errors.append(f"skills/{name}: a renamed skill must not keep a directory")
@@ -57,7 +57,10 @@ jobs:
                       errors.append(f"{changelog}: newest entry {top and top.group(1)} != metadata.version {version.group(1)}")
               hint = re.search(r"^argument-hint:(.*)$", fm, re.MULTILINE)
               if hint:
-                  value = hint.group(1).strip().strip("\"'").strip()
+                  raw = hint.group(1).strip()
+                  if raw.startswith("["):
+                      errors.append(f"{skill_md}: argument-hint starting with [ must be quoted (YAML reads it as a list)")
+                  value = raw.strip("\"'").strip()
                   depth = 0
                   for ch in value:
                       depth += {"[": 1, "]": -1}.get(ch, 0)
@@ -160,9 +163,7 @@ jobs:
           # success for both "found nothing" (1) and "the scanner failed" (2) - an
           # unreadable file or a pattern grep rejects would have passed as clean.
           status=0
-          # Hidden manifest directories exist only for hosts whose probe did not pass.
-          hidden=$(for d in .claude-plugin .codex-plugin .antigravity-plugin; do if [ -d "$d" ]; then echo "$d"; fi; done)
-          grep -rnPI --exclude-dir=__pycache__ "$pattern" skills scripts plugin.json $hidden README.md AGENTS.md CHANGELOG.md CONTRIBUTING.md skills.sh.json || status=$?
+          grep -rnPI --exclude-dir=__pycache__ "$pattern" skills scripts .claude-plugin .codex-plugin .antigravity-plugin README.md AGENTS.md CHANGELOG.md CONTRIBUTING.md skills.sh.json || status=$?
           if [ "$status" -eq 0 ]; then
             echo "::error::hidden or bidirectional Unicode found in the files listed above"
             exit 1

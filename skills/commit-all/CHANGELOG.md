@@ -6,6 +6,88 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.22] - 2026-11-24 - [0.0.117]
+
+### Changed
+
+1. `push` and `pr` run in the skill itself (new step 8) instead of being handed to `finalize`: an account check through `gh-switch`, `git push` (`-u origin HEAD` for a new branch, never forced), and with `pr` a pull request ready for squash merge, created or with its title and description refreshed. The title is at most 72 characters and describes the whole branch; a single-commit branch keeps the title equal to the commit subject. The `finalize` gate and the stop without `finalize` are removed; waiting for CI, reviews and merging stay outside the skill.
+2. New argument `pr-draft`: `pr` whose new pull request is created as a draft (`gh pr create --draft`), with the same squash-ready title and description. Neither `pr` nor `pr-draft` changes the draft or ready state of an open pull request.
+
+## [0.0.21] - 2026-11-23 - [0.0.116]
+
+### Changed
+
+1. Arguments are bare words: `main`, `session`, `repo` (several as separate words); a bare word that matches a file name is read as an argument, and the path is written with `./`. Without `main` step 2 asks. The old `--main true|false` and `--only-this` are still accepted in this version with a report line about the new form, and are removed in the next (ihororlovskyi/skills-aiassist#124).
+2. Step 2 recognizes a branch whose pull request was already squash-merged (upstream gone or unset, at least one commit in `origin/<default>..HEAD`, and a clean `merge-tree` equal to the default tree) and offers a new branch (option 2 of `branch-transfer.md`) from `origin/<default>` (taken without a question with `push` or `pr`) (ihororlovskyi/skills-aiassist#108).
+3. Step 3 handles a session edit inside another session's untracked file: the file stays out of the commit and is named in the report; `update-index --cacheinfo` is documented as working only for a file in `HEAD` (ihororlovskyi/skills-aiassist#136).
+4. `push` and `pr` without an available `finalize`: say so before the commit and stop after it, naming the commands left to the user (ihororlovskyi/skills-aiassist#145).
+
+## [0.0.20] - 2026-11-16 - [0.0.114]
+
+### Changed
+
+- Mentions of renamed skills updated (`branch-finish` to `finalize`); no other change.
+
+## [0.0.19] - 2026-11-13 - [0.0.111]
+
+### Changed
+
+- Flat layout: reference files moved next to SKILL.md; no content change.
+
+## [0.0.18] - 2026-11-13 - [0.0.109]
+
+### Added
+
+- `disable-model-invocation: true` and `agents/openai.yaml` with
+  `allow_implicit_invocation: false`: only `/commit-all` starts the skill (decision of
+  2026-11-11 replacing "invoked in words"); the description no longer lists word triggers
+  (`20261111-2221`).
+- Arguments `push` and `pr`: post-commit requests handed to `finalize` or `branch-finish`
+  (the skill still runs no push or `gh` itself); `pr` is a pull request ready for squash,
+  never merged; the default branch gets a new branch, and `--main true` with them stops
+  (`20261111-2221`).
+- Step 0: several repository paths together replace the current one; a repository with
+  only foreign changes is named and left out; hunks already committed elsewhere are a
+  mirror, not new scope; repository identity by `--git-common-dir`, one commit per
+  checkout, linked worktrees stay separate units; preconditions from instructions are
+  named before the question and never run (`20261030-2234`, `20261101-0113`,
+  `20261101-0341`, `20261018-2057`).
+- Step 2: a condition or choice phrased in the request answers the step 0 and 2 questions;
+  a sign of another session's branch (`origin/<default>..HEAD`) offers a new branch from
+  `origin/<default>` or, when a session file is missing there, from `HEAD`, transferred
+  through a separate worktree (`references/branch-transfer.md`) (`20261030-2234`,
+  `20261018-2057`).
+- Step 3 stop: a foreign change that undoes a recent commit of the branch, found with
+  `git patch-id --stable`; step 6 line when the session changed nothing (`20261112-0608`).
+- Security Model: trusted input is the user's `/commit-all` command and its arguments, not a
+  request in words, matching the command-only start.
+
+### Changed
+
+- `session-only` and `repo-only` become `--only-this session|repo` (comma list or repeated
+  flag; unknown value stops); the old words still work as words (`20261112-0548`).
+- With the session limit the several-repositories question is not asked.
+
+## [0.0.17] - 2026-11-13 - [0.0.107]
+
+### Changed
+
+- Description rewritten as a thesis plus "Use when ..." without "You MUST", at a lower token cost; triggers unchanged.
+
+## [0.0.16] - 2026-11-10 - [0.0.103]
+
+### Added
+
+- Mechanics: a snapshot check before the commit (`git diff --cached --name-status` or, for a
+  partial commit, `git diff HEAD --name-status -- <paths>`); the message is rebuilt from the
+  snapshot, whose full diff also feeds the thematic groups, with a one-line notice when the
+  tree changed during the run (`20261023-1950`).
+- Step 3 stop: a foreign hunk in the `## Execution record` of `docs/plans/*.md` or `.sdd/*`
+  (`20261028-2054`).
+- Step 3 stop: a foreign hunk that looks accidental, and a commit moved to another
+  repository whose foreign hunks lie in the same files; `--main true` does not lift either
+  stop (`20261031-0351`).
+
 ## [0.0.15] - 2026-11-07 - [0.0.101]
 
 ### Changed

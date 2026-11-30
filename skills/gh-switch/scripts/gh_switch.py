@@ -17,7 +17,8 @@ has in the table. GITLAB_TOKEN stays in the project's .env/.env. --migrate lists
 2 configuration error, 3 login needed, 4 token override, 5 gh, auth state, or GitLab API
 problem, 6 switch not confirmed, 7 GitLab token of another account. Prints one
 "gh-switch: <from> -> <to>" line after a confirmed switch. With --no-switch it checks GH_ACC
-the same way but never switches, and prints the per-command token prefix instead.
+the same way but never switches, and prints the per-command token prefix alone on stdout (the
+explanation goes to stderr).
 """
 
 import argparse
@@ -46,6 +47,7 @@ TOKEN_VALUE = re.compile(r"[^\s'\"]+")
 OVERRIDES = ("GH_TOKEN", "GITHUB_TOKEN")
 CONFIG, LOGIN_NEEDED, OVERRIDE, STATE, UNCONFIRMED, MISMATCH = 2, 3, 4, 5, 6, 7
 TIMEOUT = 60
+PREFIX = re.compile(r'GH_TOKEN="\$\(gh auth token [^)"]*\)"')
 NO_ACC = "gh-switch: no GH_ACC for this project in accounts.md; account unchanged, do not switch by hand"
 
 
@@ -111,6 +113,34 @@ def project_repos(root):
         if match and is_github_host(match.group(1), match.group(2)):
             repos.add(f"{match.group(3)}/{match.group(4)}".lower())
     return repos
+
+
+ALIAS_NAME = re.compile(r"[A-Za-z0-9_-]{1,64}")
+
+
+def unresolved_aliases(root):
+    """Return SSH remote hosts that look like config aliases but did not resolve to a real host.
+
+    A dotless name whose `ssh -G` failed or printed itself back is probably an alias that
+    an `Include` or `Match` entry hides or that is not defined. Only plain names are
+    returned, so an untrusted remote URL never reaches the message verbatim.
+    """
+    found = set()
+    try:
+        lines = run(["git", "-C", str(root), "remote", "-v"]).stdout.splitlines()
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    for line in lines:
+        parts = line.split()
+        match = REMOTE.match(parts[1]) if len(parts) > 1 else None
+        if not match or match.group(1).startswith(("http://", "https://")):
+            continue
+        host = match.group(2)
+        if "." in host or not ALIAS_NAME.fullmatch(host):
+            continue
+        if resolve_ssh_host(host) in (None, host.lower()):
+            found.add(host)
+    return sorted(found)
 
 
 def normalize_target(value):
@@ -521,7 +551,12 @@ def ensure(cwd, target, environ, switch=True):
     repos = project_repos(root)
     target = target or environ.get("GH_REPO", "")
     if target and normalize_target(target) not in repos:
-        return "gh-switch: no project config for this target; account unchanged"
+        message = "gh-switch: no project config for this target; account unchanged"
+        aliases = unresolved_aliases(root)
+        if aliases:
+            message += (f" (SSH alias {', '.join(aliases)} did not resolve to a host: run `ssh -G <alias>` "
+                        "and check the Include and Match entries of the SSH config)")
+        return message
     login = read_login(root, environ)
     if login is not None:
         return select(login, environ, switch)
@@ -691,7 +726,15 @@ def main(argv=None):
             ensure_gitlab(args.cwd, os.environ)
         else:
             message = ensure(args.cwd, args.target, os.environ, switch=not args.no_switch)
-            if message:
+            prefix = PREFIX.search(message) if message and args.no_switch else None
+            if prefix:
+                # stdout is the paste-ready prefix alone; the sentence goes to stderr.
+                print(prefix.group(0))
+                print(message, file=sys.stderr)
+            elif message and args.no_switch:
+                # No prefix to print: stdout stays empty so `P=$(...)` is safe to eval.
+                print(message, file=sys.stderr)
+            elif message:
                 print(message)
     except Stop as stop:
         print(f"gh-switch: {stop}", file=sys.stderr)
