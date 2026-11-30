@@ -251,10 +251,11 @@ Arguments:
    that do not match the tree).
 7. **Commit.** One commit per repository, on the current branch or on the branch created in
    step 2. Before the commit, re-read `git rev-parse HEAD` and `git status --short` (this
-   covers the time spent on questions); when HEAD differs from step 1, redo steps 1-6 from
-   the new state and say "HEAD changed during the run: <old> -> <new>". Then run the
-   snapshot check from Mechanics. Afterwards show `git log -1 --stat` (or a short excerpt)
-   for each. Without `push`, `pr` or `pr-draft` the run ends here.
+   covers the time spent on questions); when HEAD differs from step 1 for a reason other
+   than step 2's own branch or worktree move, redo steps 1-6 from the new state and say
+   "HEAD changed during the run: <old> -> <new>". Then run the snapshot check from
+   Mechanics. Afterwards show `git log -1 --stat` (or a short excerpt) for each. Without
+   `push`, `pr` or `pr-draft` the run ends here.
 8. **Push and pull request** (only with `push`, `pr` or `pr-draft`). Join the commands with `&&`, so a
    failed step stops the rest.
    1. Before the first `gh` call on github.com, check that the active account is the one
