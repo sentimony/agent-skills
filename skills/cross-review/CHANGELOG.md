@@ -11,7 +11,7 @@ Each heading ends with the repository release that shipped the version.
 ### Changed
 
 - Step 2 sets the order for the secret scan: `git diff --stat` and a pattern scan that prints only path and line come before the diff is read (ihororlovskyi/skills-aiassist#158).
-- A model name or family that belongs to one reviewer selects that reviewer without `--agent`, and a requested count with a goal is an upper bound that stops when the goal is met, with the Auto Reviewer goal mapped to the brief's verdicts (ihororlovskyi/skills-aiassist#103).
+- A model name or family that belongs to one reviewer selects that reviewer without `--agent`, and a requested count with a goal is an upper bound that stops when the goal is met, and a goal in the Auto Reviewer form reads as every verdict of the brief PASS and zero findings (ihororlovskyi/skills-aiassist#103).
 
 ## [0.0.20] - 2026-12-01 - [0.0.117]
 

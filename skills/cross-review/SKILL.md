@@ -321,9 +321,9 @@ Automatic rounds:
   a second reviewer's first round continues the target's count.
 - **Count with a goal.** A count with a condition ("up to N", "N rounds, goal ...") is an
   upper bound: stop as soon as the goal is met and name that round in the report. A goal
-  in Auto Reviewer form (`Intent`, `System`, `Craft`, three counters such as
-  `3xPASS, 3x0`) reads against the brief's verdicts as: every required verdict PASS
-  (`risk` may be UNASSESSED with a reason) and zero findings of every severity. A count
+  in another reviewer's form (the Auto Reviewer's `3xPASS, 3x0`) names no axes of this
+  skill: read it as every verdict of the brief PASS (the risk verdict may be UNASSESSED
+  with a reason) and zero findings of every severity. A count
   without a condition works as in **Requested count**.
 
 Each round report shows the round cost and the cumulative cost of the target.
