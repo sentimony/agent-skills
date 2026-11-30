@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.21] - 2026-12-01 - [0.0.117]
+
+### Changed
+
+1. Recon on a page behind a login prints texts only inside the target container and treats the output as personal data; the wait after login targets a visible element in that container (ihororlovskyi/skills-aiassist#121).
+2. Best Practices asks to note the server's checkout identity (unverified servers serve read-only recon only) and to keep mocked, real, DOM and visual evidence apart; the second clean run classifies reproducibility and no longer hides a single observed anomaly (ihororlovskyi/skills-aiassist#100).
+
 ## [0.0.20] - 2026-11-16 - [0.0.114]
 
 ### Changed

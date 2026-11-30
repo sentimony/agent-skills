@@ -30,3 +30,10 @@ A narrow read-only audit does not need it.
 7. Manually inspect replacements, changed ordering, new pointers, and any residual
    uncertainty. Report the limits of the check instead of treating the heuristic as a
    complete preservation proof.
+8. When content moved behind a pointer, rerun `scripts/instruction_refs.py` and compare
+   its "checked N reference(s)" count with the Phase 2 run. The script scans instruction
+   files only, so references that moved into a linked document leave the mechanical
+   check; name that drop in the report and check those references by reading.
+9. After the change, confirm that every reference document named in a global file
+   exists, and that the header of each changed document states the same conditions as
+   the pointer to it.

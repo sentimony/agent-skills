@@ -2,7 +2,7 @@
 name: agent-browser-debug
 description: Experimental web app debugging through the agent-browser CLI - it opens pages, interacts by accessibility refs, and collects console, page errors, network, and screenshots as evidence. Local apps by default; a deployed one only on the owner's word. Use only when the user invokes /agent-browser-debug.
 metadata:
-  version: "0.0.11"
+  version: "0.0.12"
 license: MIT
 compatibility: Requires the agent-browser CLI in PATH and a browser installed by it
 ---
@@ -68,8 +68,8 @@ For the full command reference matching the installed version, read
    then the catch-all `--abort` last:
 
    ```bash
-   agent-browser network route "**/api/status" --body "$(cat fixtures/status.json)"
-   agent-browser network route "**/api/**" --abort
+   agent-browser network route '**/api/status' --body "$(cat fixtures/status.json)"
+   agent-browser network route '**/api/**' --abort
    ```
 
    In agent-browser 0.39 the first registered route that matches a URL wins, the reverse
@@ -79,10 +79,11 @@ For the full command reference matching the installed version, read
    response cannot be mocked this way (binary media, HLS segments, stateful PUT and GET
    pairs), do not open the page unmocked: stop and tell the user the check belongs in
    `playwright-debug`, where Playwright routes can serve files and keep state.
-4. **Open and wait for a concrete condition.**
-   `agent-browser open <url>`, then `agent-browser wait --text "<expected text>"` or
-   `agent-browser wait <selector>`. Do not wait for `networkidle`: HMR websockets in Vite or
-   Nuxt keep the network busy indefinitely.
+4. **Open and wait for a concrete condition.** `agent-browser open '<url>'`, then
+   `agent-browser wait --text '<expected text>'` or `agent-browser wait <selector>`. A URL or route
+   pattern with `?`, `*` or `&` always goes in single quotes: unquoted, zsh treats it as a glob and
+   refuses the command. Do not wait for `networkidle`: HMR websockets in Vite or Nuxt keep the
+   network busy indefinitely.
 5. **Read the page.** `agent-browser snapshot -i` lists interactive elements with `@eN`
    refs; add `-u` to see link targets. Take a `screenshot` when layout or visual state matters
    or the page has little text (canvas, icons). Write every
@@ -91,7 +92,15 @@ For the full command reference matching the installed version, read
 6. **Act by ref.** `click @eN`, `fill @eN "<value>"`, `select @eN "<option>"`, `press Enter`.
    Choose the ref by its accessible name in the snapshot, never by position. In localized apps
    the names follow the active locale. Re-run `snapshot -i` after anything that changes the
-   page; refs from an older snapshot may point at different elements.
+   page; refs from an older snapshot may point at different elements. An element with no ref
+   (an SVG shape, canvas, an invisible hover zone) is not reachable by selector, and Playwright
+   syntax (`>> nth=`, `:has-text`) fails with `Element not found`: read its center with `eval` and
+   `getBoundingClientRect()`, then `mouse move <x> <y>`.
+   To log in, take the refs from a fresh `snapshot -i` of the login page, then fill and submit
+   in one shell call that loads the env file and silences the output:
+   `bash -c 'set -a; . <env-file> >/dev/null 2>&1; set +a; agent-browser fill @<email> "$USER_VAR" >/dev/null && agent-browser fill @<password> "$PASS_VAR" >/dev/null && agent-browser click @<submit>'`
+   (with `AGENT_BROWSER_SESSION` exported, as in step 2). After the submit check
+   `agent-browser get url`: the form fields no longer exist on the next page.
 7. **Collect evidence on every run.** `agent-browser console`, `agent-browser errors`
    (uncaught exceptions, which the console does not show), and
    `agent-browser network requests --filter <pattern>` for the calls under suspicion. Use
@@ -124,6 +133,10 @@ For the full command reference matching the installed version, read
   has no flag that makes the page visible (`skills get core --full` names none), so for a
   check that depends on exact time, tell the user it belongs in `playwright-debug`, where
   `page.clock` advances time deterministically.
+- **Render delay.** To measure when something appears (a tooltip on hover, a lazy value), set a
+  `MutationObserver` before the action with `eval --stdin < file.js`, appending add and remove
+  timestamps to `window.__log`; after the action read `JSON.stringify(window.__log)`. The numbers
+  mean something only while `document.visibilityState` is `visible`.
 - **Late console output.** When the goal is to capture all console output rather than wait for
   an element, a short fixed `agent-browser wait 2000` after render is legitimate: hydration
   warnings and async errors arrive late.
@@ -135,7 +148,7 @@ user usually names a port (`127.0.0.1:9222`) or asks for `--auto-connect`.
 
 1. Keep the private `AGENT_BROWSER_SESSION` and connect with `--cdp <port>` (or
    `--auto-connect`) plus `--pin-tab`, so commands never jump to the user's tabs.
-2. Work only in a tab this session opened: `agent-browser tab new <url>`. On 0.39.0 the first
+2. Work only in a tab this session opened: `agent-browser tab new '<url>'`. On 0.39.0 the first
    `tab new` after connecting may time out although the tab exists. Run `tab list` before
    repeating the command, or tabs multiply.
 3. The network is real and carries the user's session. Agree on long observations (a watch of

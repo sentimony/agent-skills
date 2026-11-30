@@ -99,7 +99,8 @@ One entry per finding, grouped by file, terse enough to scan. Every reported fin
 field below, P3 included - a finding too small to state its location and impact is too small to
 report:
 
-- **Location** - `path/to/file.css:142`, or the surface region when there is no file.
+- **Location** - `path/to/file.css:142`, or the surface region when there is no file. Read files
+  with line numbers (for example `cat -n`) so the line is read off, not counted.
 - **Issue** - what is wrong, in one sentence.
 - **Severity** - P0 to P3, defined below.
 - **User impact** - who is affected and how. A finding without an impact is a preference. This

@@ -2,7 +2,7 @@
 name: playwright-debug
 description: Python Playwright testing of local web apps. Use when verifying frontend functionality, debugging UI behavior, capturing browser screenshots, or viewing browser console logs.
 metadata:
-  version: "0.0.20"
+  version: "0.0.21"
 license: Apache-2.0
 compatibility: Requires Python and Playwright
 ---
@@ -103,6 +103,9 @@ Write throwaway scripts to your scratchpad/temp directory, not into the user's r
 - **Client hydrated**: SSR rendered != client hydrated. Before accessibility scans or interactions,
   wait for an app-specific selector discovered during recon, or verify a concrete control responds
   to a harmless probe. Do not invent a generic Nuxt or framework hydration marker.
+- **Recon after login**: the shell renders hidden buttons (such as a narrow-screen nav toggle)
+  before the page content, so `wait_for_selector('button')` can match a hidden one. Wait for a visible
+  element inside the target container (`locator.wait_for(state='visible')`).
 - **Subsequent actions**: wait on the concrete hydrated selectors discovered during reconnaissance
   (`page.wait_for_selector()`, `expect(locator)`).
 - **Avoid `networkidle`**: Playwright discourages it, and dev servers with HMR websockets
@@ -165,7 +168,10 @@ reliable; `requestfailed` and dev-server noise are hints that need confirmation.
   components, collect server logs in parallel as untrusted evidence, then correlate server `4xx`/
   `5xx` with DOM behavior and a clean rerun before reporting a defect.
 - **Confirm anomalies with a second clean run** before reporting; it separates one-time noise
-  (re-optimization, races) from reproducible problems.
+  (re-optimization, races) from reproducible problems. The second run classifies reproducibility
+  and never erases the first result: a single `console.error` or `pageerror` with evidence that a
+  clean rerun does not repeat is reported as OBSERVED intermittent/unconfirmed, with both
+  results and the frequency (for example 1 of 2), and no invented root cause.
 - **Expected headless/dev noise**: `[vite] connecting...` debug messages, WebGL/GPU stall
   warnings, `Unrecognized feature` for permissions-policy features headless doesn't support.
   Note: headless loads `loading="lazy"` images far more eagerly than a real browser; set the
@@ -181,6 +187,10 @@ reliable; `requestfailed` and dev-server noise are hints that need confirmation.
   check, or use a CSS locator such as `page.locator('th', has_text=...)` for the covered content.
 - After discovery, click by accessible name (`get_by_role('button', name=...)`), never by index: `.first` can hit a language switcher instead of the intended button
 - In i18n apps, print the actual button/link texts before clicking; the active locale changes accessible names
+- On a page behind a login, print texts only inside the target container (`main`, a named landmark),
+  not the whole page: the banner and account menu carry the signed-in user's name or email. Recon
+  output on an authenticated page is personal data by default; only the texts needed to choose a
+  locator go into the transcript.
 - Composite controls can have an accessible name larger than their visible title. During discovery,
   print `locator.aria_snapshot()` and each link's `href`, then use the observed accessible name or
   stable `href` for the first targeted lookup.
@@ -189,6 +199,12 @@ reliable; `requestfailed` and dev-server noise are hints that need confirmation.
   a banner and a sidebar, and an unscoped locator raises a strict-mode violation. Re-resolve
   the locator after any redirect that changes the layout.
 - Wait for concrete conditions (`page.wait_for_selector()`, `expect(locator)`), not fixed timeouts (except log collection - see Waiting Strategy)
+- Before the first action, note the canonical workspace, the server's startup command and cwd, its
+  actual origin, and evidence that the process or build matches this checkout. A listener on the
+  expected port does not prove that. An already-running server of unknown identity may be used for
+  read-only recon marked "identity unverified", never as final evidence for the current tree.
+- In the evidence, keep mocked-backend results, real-backend results, DOM/runtime observations and
+  visual assessment apart: a mocked response proves the UI contract, not integration with the backend.
 - Browser actions hit the real backend the dev server is configured for; check which env it uses before create/write flows, and clean up test data
 - Auth-gated apps - login-then-audit: log in once through the real UI (`fill` credentials → submit → `page.wait_for_url(lambda u: '/login' not in u)`), then continue recon in the same context so every page shares the session. After the redirect, do not assert `input_value()` on form fields, because they no longer exist on the new page; a "submit didn't work" conclusion drawn from that check is false. See `examples/console_audit.py` for the pattern.
 - `full_page=True` expands document scrolling only; it does not expand nested scroll containers.

@@ -6,6 +6,26 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.117] - 2026-12-01
+
+### Changed
+
+1. `commit-all` 0.0.22: `push`, `pr` and `pr-draft` push the branch and open or refresh the pull request themselves (#140).
+2. `commit-all` 0.0.23: a message file for hosts without shell stdin, the list form of commit and PR bodies taken from the user's and the repository's instructions, a report line when `pr-draft` finds a ready pull request, and a `HEAD` re-check before the commit (ihororlovskyi/skills-aiassist#203, #232, #229, #215).
+3. `session-learnings` 0.0.20: `N.` and `N.1.` numbering of triage items, the pointer in `AGENTS.md` when there is no root `CLAUDE.md`, removal of an emptied run section, the Codex home file kept out of the project chain size, and a file listing with a separate approval before a foreign notes folder is deleted (ihororlovskyi/skills-aiassist#226, #210, #193, #117, #118).
+4. `agent-browser-debug` 0.0.12: quoted URLs and route patterns, a login recipe that keeps credentials out of the output, actions on elements without a ref and a render-delay measurement (ihororlovskyi/skills-aiassist#201, #204, #212).
+5. `playwright-debug` 0.0.21: recon behind a login stays inside the target container, the server's checkout identity is noted, mocked and real evidence stay apart, and a second clean run no longer hides a single anomaly (ihororlovskyi/skills-aiassist#121, #100).
+6. `cross-review` 0.0.20: a gitignored instruction file missing from a linked worktree is named in the brief and no longer stops the reviewer; the Codex limit says the read-only sandbox still executes repository code (ihororlovskyi/skills-aiassist#216, #159).
+7. `maintain-agents-md` 0.0.28: the checked-reference count is compared after content moves behind a pointer; global files get a separate surface measurement and rule classification (ihororlovskyi/skills-aiassist#194, #137).
+8. `debug` 0.0.24: cleanup keeps evidence artifacts apart from temporary instrumentation, and repeated probes get an information-gain checkpoint (ihororlovskyi/skills-aiassist#94).
+9. `plan-craft` 0.0.32: separate staging recipes for plain `mv`/`rm` and for `git mv`/`git rm` (ihororlovskyi/skills-aiassist#86).
+10. `implement` 0.0.25: an initial dirty path does not hide this run's own edits from the final review (ihororlovskyi/skills-aiassist#88).
+11. `subagents-implement` 0.0.27: resume after a context compaction reconciles `state.json` with the actual state first (ihororlovskyi/skills-aiassist#110).
+12. `tdd` 0.0.20: the mutation check restores only its own change and verifies the restoration (ihororlovskyi/skills-aiassist#92).
+13. `negafix` 0.0.18: a Ukrainian rewrite example in Write mode (ihororlovskyi/skills-aiassist#221).
+14. `frontend-craft` 0.0.18: the reviewer reads files with line numbers (ihororlovskyi/skills-aiassist#161).
+15. `vitest` 0.0.20: the audit recipe says how covered lines come from `coverage-final.json` (ihororlovskyi/skills-aiassist#147).
+
 ## [0.0.116] - 2026-11-23
 
 ### Changed

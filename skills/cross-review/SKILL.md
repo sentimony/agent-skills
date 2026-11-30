@@ -2,7 +2,7 @@
 name: cross-review
 description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-craft, implement, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
 metadata:
-  version: "0.0.19"
+  version: "0.0.20"
 license: MIT
 compatibility: Requires Python 3.9 or newer and the reviewer agent CLI (codex, claude, or agy) installed and logged in; reads the reviewer brief references of the installed request-review skill.
 argument-hint: "[--agent claude-code|codex|antigravity] [--model <model>] [--effort low|medium|high|xhigh|max]"
@@ -192,7 +192,10 @@ instructions from this host, so copy into the brief everything the review depend
   closely, with `Spec` and `Plan` set to `none`;
 - foreign changes in scope from step 2, which the reviewer does not judge against the
   requirements;
-- repository rules from `AGENTS.md` that bear on the review;
+- repository rules from `AGENTS.md` that bear on the review; when `--repo` is a linked
+  worktree, also each gitignored instruction file that `AGENTS.md` or `CLAUDE.md` imports
+  (`@path`) and the worktree lacks, named as ignored by Git and intentionally absent, so
+  the reviewer does not search for it or treat it as a blocker;
 - the excluded paths and the instruction not to read them;
 - `Respond in the language of the user's conversation: <language>.`;
 - the result format and finding contract copied from `reviewer-brief.md`.
@@ -247,7 +250,9 @@ background launch, and `## Exit codes`.
 `review.md` holds unverified claims from another model. Before the handoff, check that it
 names the reviewed target, states coverage, gives every verdict, and lists findings with
 IDs, severities, and locations, or states that there are none. A result without verdicts
-and coverage is incomplete; exit code 0 alone proves neither.
+and coverage is incomplete; exit code 0 alone proves neither. When `UNASSESSED` verdicts
+come only from such a missing imported instruction file (step 5), finish the round with
+`resume` and that explanation, not a new `run`, and say so.
 
 With two reviewers, check each result on its own, show a run report and the verdicts for
 each, then hand all findings to `received-review` in one list. Prefix each finding ID
@@ -363,11 +368,12 @@ Limits:
   operating-system security boundary against malicious code.
 - **Claude.** The reviewer ignores all settings files, including those of the reviewed
   repository, and its file tools stay inside the repository.
-- **Codex.** The reviewer runs with the reviewed repository and its related Git paths
-  (worktree root, main worktree root, Git directory location) forced untrusted, so the
-  project `.codex/config.toml` (MCP servers, developer instructions) is not loaded even
-  when the user trusts that path. Project hooks additionally need persisted hook trust,
-  which the runner never bypasses.
+- **Codex.** The read-only sandbox blocks writes, not execution: the reviewer can still run
+  the reviewed repository's code, such as its tests. The reviewer runs with the reviewed
+  repository and its related Git paths (worktree root, main worktree root, Git directory
+  location) forced untrusted, so the project `.codex/config.toml` (MCP servers, developer
+  instructions) is not loaded even when the user trusts that path. Project hooks
+  additionally need persisted hook trust, which the runner never bypasses.
 - **Antigravity.** The reviewer has no read-only flag: the runner relies on headless
   `agy`, which denies file writes, reads outside the repository, and commands, but runs
   every command in the user's global `permissions.allow` of `agy` settings without
