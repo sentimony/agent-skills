@@ -274,10 +274,11 @@ Then, for each note:
    through the target before and after the edit ([notes](notes.md)) and show
    both numbers in the item. Over the limit already: propose tightening or a narrower
    target together with the edit, never only an append.
-4. Show the items numbered `N.`, with target, rung, quote, confidence, and the size numbers
-   as `N.1.`, `N.2.`, written as text (a renderer renumbers a nested `1.`); an edit that
-   can be approved without the rest of its item (prose and a hook, two targets) gets its
-   own sub-number, and the approval request lists those numbers. Mark every target outside
+4. Show the items numbered `N.`. The fields of an item (target, rung, quote, confidence,
+   the size numbers) are lines `N.1.`, `N.2.` under it, written as text (a renderer
+   renumbers a nested `1.`); an edit that can be approved without the rest of its item
+   (prose and a hook, two targets) takes the next sub-number of that item, and the approval
+   request lists those numbers. Mark every target outside
    the current repository. Apply only the approved items; a conflict is asked, never
    decided.
 5. Re-read each target right before editing, edit on top of what is there, run the

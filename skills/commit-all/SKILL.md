@@ -146,7 +146,7 @@ Arguments:
    it commits the rest on top without `--amend`.
    Then run `git status --short`, `git diff --stat`,
    `git diff --staged --stat`, and `git log --oneline -10` for the branch's message
-   conventions. A clean tree ends the run with "no changes to commit" and nothing else
+   conventions, and note `git rev-parse HEAD` for the step 7 check. A clean tree ends the run with "no changes to commit" and nothing else
    only when no repository in scope has changes; a clean current repository never ends
    the commit in another one (step 0).
    Read the full diff of code, configuration, and documentation. For large generated or
