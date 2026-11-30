@@ -3,7 +3,7 @@ name: vitest
 description: Vitest setup, test writing, debugging and migration in JavaScript/TypeScript projects. Use when configuring, writing, running, migrating or auditing Vitest tests - Vite, Vue, Nuxt, React, Next.js, Node libraries, workspaces, coverage, mocks, snapshots, flaky tests, CI parity or Jest migration.
 argument-hint: "[audit]"
 metadata:
-  version: "0.0.19"
+  version: "0.0.20"
 license: MIT
 compatibility: Requires a JavaScript package manager; Vitest must be installed in the target project before tests can run. Python is needed only for the optional helper scripts.
 ---

@@ -63,6 +63,11 @@ denies any command or file write and then ends the turn without an answer.
     Repository rules:
     <rules copied from AGENTS.md>
 
+    Missing instruction files (ignored by Git, intentionally absent in this worktree):
+    <paths> | none
+    Do not search for them or treat them as blockers: record each under Review gaps and
+    still give every verdict.
+
     Excluded paths (do not read them): <paths and reason> | none
 
     Host evidence (output the host already produced; do not rerun it to confirm):

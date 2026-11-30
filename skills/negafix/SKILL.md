@@ -3,7 +3,7 @@ name: negafix
 description: Bans negative parallelism, the "it's not just X, it's Y" construction. Use when writing or substantively editing project prose (docs, READMEs, marketing copy), or when asked to audit, score, or clean it up. Not for ordinary negation.
 argument-hint: "[audit|fix] [<path>...]"
 metadata:
-  version: "0.0.17"
+  version: "0.0.18"
 license: MIT
 ---
 
@@ -66,6 +66,12 @@ rendering":
 
 - A: "Template rendering causes the latency." (dropped: the queries are ruled out)
 - B: "Template rendering causes the latency. The queries do not add to it."
+
+The Ukrainian form `не X, а Y` follows the same recipe. For "Крок перевіряє не те, які
+файли змінено, а те, як їх згруповано":
+
+- A: "Крок перевіряє, як згруповано файли." (dropped: змінені файли не перевіряються)
+- B: "Крок перевіряє, як згруповано файли. Які файли змінено, він не перевіряє."
 
 For "It's not just a formatter, it rewrites imports to the project's aliases", the
 negated half carries no fact: A is "It rewrites imports to the project's aliases."

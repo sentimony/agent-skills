@@ -205,6 +205,10 @@ read state.json
   -> continue from the first task that is not accepted
 ```
 
+After a context compaction, resume is the first step: compare the record with the actual
+state (the git log and working tree, plus pull requests and tags for a task whose result
+is a release) and write the accepted tasks it misses before dispatching the next one.
+
 Resume never overwrites `base_sha` with the current `HEAD`. When `repo_root` or the
 worktree differs from the record, or the history was rebased, the base must still exist in
 this repository and `git merge-base --is-ancestor <base_sha> HEAD` must succeed. When the

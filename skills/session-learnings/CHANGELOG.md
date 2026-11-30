@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.20] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+1. Triage step 4: items are numbered `N.` and their fields and separately approvable edits `N.1.`, `N.2.`, written as text; the record and triage reports use the same numbering (ihororlovskyi/skills-aiassist#226).
+2. Step 8 and the root pointer recipe: with no root `CLAUDE.md` while the host already loads the root `AGENTS.md`, the pointer goes into `AGENTS.md` and no `CLAUDE.md` is created (ihororlovskyi/skills-aiassist#210).
+3. Triage prune: a run section left without notes is removed with its heading by the same exact replacement, the file ends with one newline, and `declined.md` headings are created only when a note moves in; a heading with no notes counts as 0 notes (ihororlovskyi/skills-aiassist#193).
+4. Chain size: `project_doc_max_bytes` bounds only the project chain; the Codex home file is shown as a separate figure, and the Claude Code import of the notes is a separate context cost (ihororlovskyi/skills-aiassist#117).
+5. Triage moving a notes folder from another repository: every file is listed with its destination first, repository privacy rules keep the data there, and deletion is a separate approval item re-checked before applying; provenance metadata and test scenarios remain open (ihororlovskyi/skills-aiassist#118).
+
 ## [0.0.19] - 2026-11-23 - [0.0.116]
 
 ### Changed

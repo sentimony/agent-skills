@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.12] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+1. Workflow examples put URLs and route patterns in single quotes, with a note that unquoted `?`, `*` and `&` break in zsh (ihororlovskyi/skills-aiassist#201).
+2. Workflow step 6 gains a login recipe that loads credentials from an env file in one silenced shell call and checks the URL after submit (ihororlovskyi/skills-aiassist#204).
+3. Workflow step 6 covers elements without a ref (`getBoundingClientRect()` plus `mouse move`) and "Timing pitfalls" gains a `MutationObserver` recipe for render delay (ihororlovskyi/skills-aiassist#212).
+
 ## [0.0.11] - 2026-11-16 - [0.0.114]
 
 ### Changed

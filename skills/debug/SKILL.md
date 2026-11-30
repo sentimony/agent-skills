@@ -2,7 +2,7 @@
 name: debug
 description: Root-cause-first investigation of unexpected technical behavior. Use when investigating bugs, regressions, failing tests, build or integration failures, flaky behavior or performance anomalies.
 metadata:
-  version: "0.0.23"
+  version: "0.0.24"
 license: MIT
 ---
 
@@ -263,7 +263,9 @@ Next discriminating step:
 Count causal fix attempts, not experiments. A causal fix attempt is an implemented change
 based on a claimed cause that leaves the failure or causal behavior in place. A default
 budget of three failed causal fixes is a stop signal. At that point, reset the model before
-another patch.
+another patch. Experiments get an information-gain checkpoint instead of a count: when several
+consecutive probes return the same result, state what the next probe must tell apart, what the
+earlier ones taught, and whether the boundary changes. No fixed time limit fits every bug.
 
 Stagnation is also present when the same failure signature, hypothesis, patched layer, or workaround
 category repeats without new evidence. Broaden the boundary, compare known-good state, inspect data
@@ -329,10 +331,14 @@ tracked files.
 
 ## Safety and cleanup
 
-Redact or minimize tokens, passwords, cookies, private keys, PII, and production secrets.
-Keep sensitive dumps out of tracked files. Remove temporary logs, debug flags, endpoints,
-files, screenshots, and test hooks before handoff. Keep durable observability only when it
-is intentional, bounded, safe, and documented by the change.
+Redact or minimize tokens, passwords, cookies, private keys, PII, and production secrets. Keep
+sensitive dumps out of tracked files. Before cleanup, list the evidence the root cause, the
+review, and the final gate still need. Remove temporary instrumentation (logs, debug flags,
+endpoints, test hooks) and scratch files before handoff. Evidence artifacts, such as the first
+failing trace, payloads, and screenshots, are kept apart: minimize them, redact sensitive
+values, and hand them to the owner of the verification with their address and retention period.
+Keep durable observability only when it is intentional, bounded, safe, and documented by the
+change.
 
 ## Compact investigation note
 

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.20] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+- The mutation check saves a pre-mutation fingerprint, restores only its own change and verifies the restoration (ihororlovskyi/skills-aiassist#92).
+
 ## [0.0.19] - 2026-11-16 - [0.0.114]
 
 ### Changed

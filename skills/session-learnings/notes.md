@@ -52,7 +52,8 @@ a folder into the root.
 <root>/docs/session-learnings/declined.md notes triage declined, never imported
 <root>/CLAUDE.md                          @docs/session-learnings/CLAUDE.md   (Claude Code)
 <root>/AGENTS.md                          pointer line   (Codex, Antigravity, or any host
-                                                         when CLAUDE.md is only @AGENTS.md)
+                                                         when CLAUDE.md is only @AGENTS.md
+                                                         or absent, AGENTS.md loaded)
 ```
 
 ## Setup, each step only when missing
@@ -96,6 +97,10 @@ variant below instead of steps 1 and 4.
    - When the root `CLAUDE.md` holds only `@AGENTS.md`, leave it untouched and add the
      bullet below to the root `AGENTS.md`, whatever the host. Claude Code imports the notes
      through that chain, and Codex reads the bullet as a pointer.
+   - When there is no root `CLAUDE.md` and the host already loads the root `AGENTS.md`
+     (its content is among the project instructions in context), add the bullet below to
+     it and create no `CLAUDE.md`. Create `CLAUDE.md` with the import only when the host
+     loads no root instruction file, and say so in the report.
    - Otherwise, by the host the session runs on: Claude Code adds the line
      `@docs/session-learnings/CLAUDE.md` at the end of the root `CLAUDE.md`; Codex or
      Antigravity adds the bullet below at the end of the root `AGENTS.md`.
@@ -165,18 +170,20 @@ line stays free of dates and branch names.
 ## Declined notes
 
 Triage moves each declined note, whole, into `docs/session-learnings/declined.md` with a
-`Declined: <date>` line added, under the heading of the section it came from. Nothing
-imports this file, so it does not count toward the chain size and is never read as a
-rule; recording and triage search it only to avoid proposing the same note again. New
-evidence makes a new note in `AGENTS.md` that names the declined one.
+`Declined: <date>` line added, under the heading of the section it came from, created only
+when a note moves into it. Nothing imports this file, so it does not count toward the
+chain size and is never read as a rule; recording and triage search it only to avoid
+proposing the same note again. New evidence makes a new note in `AGENTS.md` that names the
+declined one.
 
 ## Counting notes
 
 A note is a top-level item of a run section (`## <YYYY-MM-DD HH:MM> - <host>`), bulleted
 (`- `) or numbered (`1. `), in whatever form the user keeps. Its fields (Target, Rung,
-Confidence, Quote, Check, Supersedes, Conflict) are part of it even when they are
-numbered too. A file with only its header has 0 notes; a non-empty file whose structure
-matches neither form is read by hand and reported as `unknown structure`, never as 0.
+Confidence, Quote, Check, Supersedes, Conflict) are part of it even when they are numbered
+too. A file with only its header, or a run heading with no notes under it, has 0 notes; a
+non-empty file whose structure matches neither form is read by hand and reported as
+`unknown structure`, never as 0.
 
 ## Chain size
 
@@ -189,12 +196,14 @@ forbid it there, or it needs dependencies the root lacks), measure with the reci
 with the root `AGENTS.md` as the target, and report the number as measured by the skill
 recipe, not by the project check. A plain sum of two files is not a chain size.
 
-For a Codex chain, `project_doc_max_bytes` also counts the home file
-`~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`): add its size to every measurement, and
-for a target in the home file measure the heaviest Codex chain of the current repository
-with it, showing the number next to the project's own figure in the approval item.
-Before recording, measure with the draft of this run's notes added, so that a write that
-crosses the limit is seen before it happens.
+For a Codex chain, `project_doc_max_bytes` bounds only the project chain; the home file
+`~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) does not count against it: show its size
+as a separate figure and never add it to the project chain. For a target in the home file
+measure the heaviest Codex chain of the current repository without it, showing the number
+next to the home file size in the approval item. The Claude Code import of the notes is a
+separate context cost, not part of the Codex budget. Before recording, measure with the
+draft of this run's notes added, so that a write that crosses the limit is seen before it
+happens.
 
 In triage, an edit to a file changes every chain that passes through it: the file plus
 each nested instruction file below it. Measure the heaviest of those chains before and

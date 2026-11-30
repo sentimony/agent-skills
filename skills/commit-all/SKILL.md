@@ -2,7 +2,7 @@
 name: commit-all
 description: Commit all current changes at once with a generated message. Use through /commit-all when the user gives no commit message of their own.
 metadata:
-  version: "0.0.22"
+  version: "0.0.23"
 license: MIT
 disable-model-invocation: true
 argument-hint: "[dry-run] [push|pr|pr-draft] [main] [session|repo] [<path>...]"
@@ -226,17 +226,18 @@ Arguments:
    output) is excluded without stopping; name each excluded path in the progress update.
    Any other untracked file unrelated to the session's changes (screenshots, dumps,
    exports) is a question too; with the session limit it stays out and is named.
-5. **Generate the message.** One imperative summary line of at most 72 characters:
-   count its length before committing and rewrite it when longer, rather than amending
-   afterwards. Reuse a prefix convention (`feat(scope):`, `fix:`) only when `git log`
-   shows one; never impose your own. Add a body only when the diff spans several
-   unrelated groups: 2-4 short bullets, one per group, no per-file listing. Write the
-   message in English. No co-author or agent attribution unless the repository's
-   conventions require it.
-   Before taking words from filenames or diff content, check what the repository's
-   instructions (`AGENTS.md`, `CLAUDE.md`) allow in commit messages. When they restrict
-   it, describe the change by category, count, and period, and copy no names, titles,
-   or people from the tree.
+5. **Generate the message.** One imperative summary line of at most 72 characters: count its
+   length before committing and rewrite it when longer, rather than amending afterwards.
+   Reuse a prefix convention (`feat(scope):`, `fix:`) only when `git log` shows one; never
+   impose your own. Add a body only when the diff spans several unrelated groups: 2-4 short
+   list items, one per group, no per-file listing. Take the list form (numbered or bullets)
+   from the user's and the repository's instructions; without them, from the bodies of
+   existing `git log` commits, else numbered. Check the body against this form and the
+   subject length before committing. Write the message in English. No co-author or agent
+   attribution unless the repository's conventions require it. Before taking words from
+   filenames or diff content, check what the repository's instructions (`AGENTS.md`,
+   `CLAUDE.md`) allow in commit messages. When they restrict it, describe the change by
+   category, count, and period, and copy no names, titles, or people from the tree.
 6. **Show before committing.** Print the file list and the generated message as a
    progress update, then continue to the commit in the same turn. Only `dry-run` stops
    here. When the session changed nothing in a repository, add a separate line before the
@@ -248,10 +249,12 @@ Arguments:
    named repository), step 4 (suspicious untracked files), and arguments whose
    intended scope cannot be determined safely (explicit paths or partial-commit requests
    that do not match the tree).
-7. **Commit.** One commit per repository, on the current branch or on the branch created
-   in step 2. Before the commit, run the snapshot check from Mechanics. Afterwards show
-   `git log -1 --stat` (or a short excerpt) for each. Without `push`, `pr` or `pr-draft` the run ends
-   here.
+7. **Commit.** One commit per repository, on the current branch or on the branch created in
+   step 2. Before the commit, re-read `git rev-parse HEAD` and `git status --short` (this
+   covers the time spent on questions); when HEAD differs from step 1, redo steps 1-6 from
+   the new state and say "HEAD changed during the run: <old> -> <new>". Then run the
+   snapshot check from Mechanics. Afterwards show `git log -1 --stat` (or a short excerpt)
+   for each. Without `push`, `pr` or `pr-draft` the run ends here.
 8. **Push and pull request** (only with `push`, `pr` or `pr-draft`). Join the commands with `&&`, so a
    failed step stops the rest.
    1. Before the first `gh` call on github.com, check that the active account is the one
@@ -264,21 +267,26 @@ Arguments:
    3. With `pr` or `pr-draft`, look for the branch's open pull request
       (`gh pr list --head <branch> --state open --json number,url`). The title becomes the
       squash commit's subject: at most 72 characters (count it before any write),
-      imperative, describing the whole `origin/<default>..HEAD` range rather than the
-      latest commit. When the branch holds a single commit, the title equals that commit's
-      subject, because squash then takes the subject instead. The body summarizes the
-      whole branch in 2-6 short bullets (what changed and why, linked issues); write it to
-      a temporary file and pass it with `--body-file`. The repository's pull request
-      template and instructions override these defaults. Without an open pull request run
-      `gh pr create --base <default> --head <branch>` (not a draft; with `pr-draft` add
-      `--draft`); with one, `gh pr edit <n>` with the new title and body, leaving its draft
-      or ready state as it is.
-   4. Report the pushed range and the pull request URL, and say when it is a draft. Waiting for CI, requesting
-      reviews and merging stay with the user or `finalize`.
+      imperative, describing the whole `origin/<default>..HEAD` range rather than the latest
+      commit. When the branch holds a single commit, the title equals that commit's subject,
+      because squash then takes the subject instead. The body summarizes the whole branch in
+      2-6 short list items in the same form as step 5 (what changed and why, linked issues);
+      write it to a temporary file and pass it with `--body-file`. The repository's pull
+      request template and instructions override these defaults. Without an open pull
+      request run `gh pr create --base <default> --head <branch>` (not a draft; with
+      `pr-draft` add `--draft`); with one, `gh pr edit <n>` with the new title and body,
+      leaving its draft or ready state as it is.
+   4. Report the pushed range and the pull request URL, and say when it is a draft. With
+      `pr-draft` and an open pull request that is not a draft, add the line "PR stayed
+      ready: `pr-draft` does not change its state" and name `gh pr ready <n> --undo` as the
+      command the user can run to change it. Waiting for CI, requesting reviews and merging
+      stay with the user or `finalize`.
 
 ## Mechanics
 
-- Pass the message via `git commit -F -` with a heredoc, never `-m` with escaping.
+- Pass the message via `git commit -F -` with a heredoc, never `-m` with escaping. In a
+  host whose shell commands have no stdin (`-F -` hangs until the timeout), write the
+  message to a temporary file with the file write tool and pass `git commit -F <file>`.
 - zsh does not word-split an unquoted variable, so `git diff -- $PATHS` silently matches
   nothing; keep path lists in a file or a shell array.
 - For a partial commit use `git commit -F - -- <paths>`, with `-F` before the pathspec
@@ -343,8 +351,8 @@ Arguments:
   user's answer, and never together with `push`, `pr` or `pr-draft`.
 - The skill runs git commands (and `gh` only in step 8), plus a file-existence test (`test -e`) on the paths
   step 1 resolves: reads (`status`, `diff`, `log`, `show`, `branch -a`, `cat-file -e`,
-  `patch-id --stable`, `rev-parse --git-path` for the step 1 check and `rev-parse
-  --git-common-dir` for step 0, and the `symbolic-ref` and `config --get` lookups that
+  `patch-id --stable`, `rev-parse --git-path` for the step 1 check, `rev-parse HEAD` for the step 7 check and
+  `rev-parse --git-common-dir` for step 0, and the `symbolic-ref` and `config --get` lookups that
   resolve the default branch in step 2), `merge-tree --write-tree` for the step 2
   merged-branch check (it only writes unreferenced tree objects), and writes limited to `add`, `hash-object -w` and
   `update-index --cacheinfo` for a session-limited commit, `commit`, `switch -c` for a

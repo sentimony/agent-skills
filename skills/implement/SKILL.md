@@ -2,7 +2,7 @@
 name: implement
 description: Task-by-task execution of an existing plan in the current session, with plan drift handling and verification. Use when executing a plan directly, including resuming interrupted execution. Not for subagent-driven execution (subagents-implement).
 metadata:
-  version: "0.0.24"
+  version: "0.0.25"
 license: MIT
 ---
 
@@ -286,21 +286,23 @@ A plan on several repositories keeps one such group per repository instead: a li
 of that repository. A single repository keeps the form above.
 
 `BASE_SHA` is the review base for the final review in section 11 (for each repository, its
-own). Initial dirty paths are
-not this plan's work: the final review excludes them or names them explicitly as
-pre-existing. The block is written once (the post-merge line below and the gate line of
-section 7 excepted). Task commits move `HEAD`; the base stays fixed.
-On resume, never overwrite `BASE_SHA` with the current `HEAD`. When the record has no
-base, or its boundary check fails, do not substitute `HEAD`, `main`, or a guessed merge
-base: ask the user for it, as a missing required external input under section 3.
-When the plan lives on a branch that is merged through a pull request into a protected
-branch, the journal has no place after the merge unless it is chosen first: before the first
-merge add one line `Post-merge journal: <choice>` to the block (by default, a docs pull
-request from the updated default branch that records the post-merge steps), and update
+own). Initial dirty paths are not this plan's work: the final review excludes them or names
+them explicitly as pre-existing. A path in that list does not exclude this run's own new
+edits to it: the review receives them attributed to this run, and an edit that cannot be
+told apart from the earlier changes is reported as a gap. The block is written once (the
+post-merge line below and the gate line of section 7 excepted). Task commits move `HEAD`;
+the base stays fixed. On resume, never overwrite `BASE_SHA` with the current `HEAD`. When
+the record has no base, or its boundary check fails, do not substitute `HEAD`, `main`, or a
+guessed merge base: ask the user for it, as a missing required external input under
+section 3. When the plan lives on a branch that is merged through a pull request into a
+protected branch, the journal has no place after the merge unless it is chosen first: before
+the first merge add one line `Post-merge journal: <choice>` to the block (by default, a docs
+pull request from the updated default branch that records the post-merge steps), and update
 `Conclusion` and `Next step` in the last pull request before merging. For stacked pull
 requests, point the next one at the default branch before its base is merged and the base
 branch is deleted (`finalize`). The resume sequence, the reset of unproven `done` tasks, and
-the base check are in [plan-reconciliation.md](plan-reconciliation.md#resume-from-the-execution-record).
+the base check are in
+[plan-reconciliation.md](plan-reconciliation.md#resume-from-the-execution-record).
 
 ### Report progress as a counted status line
 

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.23] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+1. Mechanics: a host whose shell commands have no stdin (`git commit -F -` hangs) writes the message to a temporary file and commits with `git commit -F <file>` (ihororlovskyi/skills-aiassist#203).
+2. Steps 5 and 8: the body is "list items" in the form the user's and the repository's instructions set (else the form of existing `git log` bodies, else numbered), and step 5 checks the body against that form before the commit (ihororlovskyi/skills-aiassist#232).
+3. `pr-draft` on an open pull request that is not a draft: the report says it stayed ready and names `gh pr ready <n> --undo` for the user to run (ihororlovskyi/skills-aiassist#229).
+4. Step 7: before the commit, `HEAD` and `git status --short` are re-read; when `HEAD` changed since step 1, steps 1-6 are redone and the change is reported (ihororlovskyi/skills-aiassist#215).
+
 ## [0.0.22] - 2026-11-24 - [0.0.117]
 
 ### Changed

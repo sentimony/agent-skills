@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.28] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+1. `restructuring-verification.md`: after content moves behind a pointer, the checked-reference count of `instruction_refs.py` is compared before and after and the references that left the mechanical check are named in the report (ihororlovskyi/skills-aiassist#194).
+2. `restructuring-verification.md`: a check that every reference document named in a global file exists and that the header of each changed document states the pointer's conditions (ihororlovskyi/skills-aiassist#137).
+3. `assessment-criteria.md`: global files get a separate always-loaded surface measurement and a five-way rule classification (stays, behind a pointer for a named action, one agent, one set of repositories, covered by a skill) (ihororlovskyi/skills-aiassist#137).
+
 ## [0.0.27] - 2026-11-23 - [0.0.116]
 
 ### Changed

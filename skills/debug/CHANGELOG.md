@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.24] - 2026-11-30 - [0.0.117]
+
+### Changed
+
+- "Safety and cleanup" separates temporary instrumentation from evidence artifacts and lists needed evidence before cleanup; "Bounded investigation" adds an information-gain checkpoint for repeated probes (ihororlovskyi/skills-aiassist#94).
+
 ## [0.0.23] - 2026-11-16 - [0.0.114]
 
 ### Changed

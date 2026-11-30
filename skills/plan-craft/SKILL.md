@@ -2,7 +2,7 @@
 name: plan-craft
 description: Multi-step implementation plan from an approved design or settled requirements. Use when a plan is needed before code changes.
 metadata:
-  version: "0.0.31"
+  version: "0.0.32"
 license: MIT
 ---
 
@@ -161,7 +161,7 @@ usually taking two to five minutes. Add a task-level commit step as a review che
 when the active Git workflow and the user permit commits; Step 5 above is that optional step,
 and a plan without it is complete.
 
-Stage only the files listed in this task's **Files** block. Never `git add -A` or `git add .` - the working tree may carry unrelated changes. For a step that renames or deletes files, stage with `git add -A -- <paths>`, naming both the old and the new path: a plain `git add` of a path that `git mv` already moved, or that no longer exists, fails.
+Stage only the files listed in this task's **Files** block. Never `git add -A` or `git add .` - the working tree may carry unrelated changes. For a step that renames or deletes files with plain `mv` or `rm`, stage with `git add -A -- <paths>`, naming both the old and the new path. After `git mv` or `git rm` the change is already staged and the old path is gone, so `git add` with it fails (exit 128): add only the paths that still exist and changed, then check the staged result with `git diff --cached --name-status`.
 
 When an expected output follows from a formatting rule (aligned tables, indentation, hashes,
 serialization), compute it with a throwaway script or by running the existing code, never by
