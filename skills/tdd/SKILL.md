@@ -2,7 +2,7 @@
 name: tdd
 description: Red-green-refactor development with meaningful failing tests first. Use when implementing testable behavior changes - new features, bug fixes or refactors with observable contracts. Not for purely mechanical edits without behavior changes.
 metadata:
-  version: "0.0.19"
+  version: "0.0.20"
 license: MIT
 ---
 
@@ -226,6 +226,9 @@ Use a mental mutation check for normal-risk work. Consider mutations such as a w
 changed boundary value, missing validation, skipped state change, empty return, wrong error,
 or a side effect being removed. For high-risk behavior or a suspiciously weak test, introduce
 one small meaningful defect temporarily, run the targeted test to confirm RED, then revert it.
+Save the file's exact pre-mutation fingerprint and patch first, restore only your own
+change, and verify the restoration, also after a timeout or interrupted run; if another change
+touches the file meanwhile, stop automatic restoration and report it.
 Use an existing targeted mutation tool when the project already has one. Full mutation testing
 is optional.
 

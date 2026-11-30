@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.27] - 2026-12-01 - [0.0.117]
+
+### Changed
+
+- `state-and-dependencies.md`: resume after a context compaction first reconciles `state.json` with the actual state (git log, working tree, pull requests and tags) (ihororlovskyi/skills-aiassist#110).
+
 ## [0.0.26] - 2026-11-21 - [0.0.115]
 
 ### Changed

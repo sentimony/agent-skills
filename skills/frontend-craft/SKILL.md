@@ -2,7 +2,7 @@
 name: frontend-craft
 description: Subject-driven design and implementation of user-facing interfaces. Use when building, implementing, redesigning, reviewing, or refining pages, layouts, forms, navigation, dashboards, or reusable UI components in HTML, CSS, Vue, Nuxt, React, or other frontend frameworks, including implementation-framed changes to responsive design, styling, accessibility, visual hierarchy, interaction states, or user experience. Use alongside playwright-debug for browser verification (root-cause investigation of unexpected behavior is debugging).
 metadata:
-  version: "0.0.17"
+  version: "0.0.18"
 license: MIT
 ---
 

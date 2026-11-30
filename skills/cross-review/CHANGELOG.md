@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.20] - 2026-12-01 - [0.0.117]
+
+### Changed
+
+- Step 5 and `implementation-brief.md` name gitignored instruction files that a linked worktree lacks, so the reviewer records them as a review gap and still gives every verdict; step 7 finishes an `UNASSESSED` round caused only by such a file with `resume` (ihororlovskyi/skills-aiassist#216).
+- Security Model, Limits: the read-only Codex sandbox blocks writes but the reviewer can still run the reviewed repository's code (ihororlovskyi/skills-aiassist#159).
+
 ## [0.0.19] - 2026-11-16 - [0.0.114]
 
 ### Changed

@@ -52,7 +52,8 @@ For a coverage run, establish all of the following before using a percentage as 
 
 When the project does not emit `json-summary`, compute per-glob values from
 `coverage/coverage-final.json` (statements from `s`, functions from `f`, branches from
-`b`, lines from `statementMap`) rather than reading the text reporter.
+`b`, lines from `statementMap` start lines, a line counting as covered when the highest `s`
+hit count among its statements is above zero) rather than reading the text reporter.
 
 Do not add coverage-parser flags or automatically add thresholds during an audit. State an absent scope or CI gate as a finding and recommend a baseline only when the user asks for a change.
 

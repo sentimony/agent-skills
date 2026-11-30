@@ -79,6 +79,13 @@ user-wide preferences and workflow rules belong here; anything project-specific 
 likely to change with the current job does not. Flag project details that leaked
 upward - they will silently apply to unrelated repositories.
 
+Measure the always-loaded global surface of each agent separately (the file plus its
+imports, with the bytes of each section), since the repository scripts take a repository
+root. Classify every rule: needed before any action (stays), needed only during a named
+action (a reference document behind a pointer that states that action as its condition),
+specific to one agent (that agent's file), specific to one set of repositories (their
+files), or already covered by an installed skill (remove after checking the skill text).
+
 When both Claude Code and Codex are in scope, compare the pair `~/.claude/CLAUDE.md` and
 the Codex home `AGENTS.md`: list shared rules present in only one of them as a drift
 finding. A shared body with a thin per-agent adapter (the Claude file importing the
