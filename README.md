@@ -4,6 +4,10 @@
 
 A collection of agent skills for Claude Code, Codex and other AI coding agents.
 
+Architectural decisions follow the [ADR policy](docs/adr-adoption/policy.md) and
+[template](docs/adr-adoption/templates/adr.md); the decision collection is created
+when the first real ADR is needed.
+
 ## Install
 
 ```bash

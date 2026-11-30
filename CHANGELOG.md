@@ -6,6 +6,13 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [Unreleased]
+
+### Documentation
+
+1. Add the ADR reading rule, policy and template for future architectural decisions.
+   This documentation-only change does not release or change any skill.
+
 ## [0.0.116] - 2026-11-23
 
 ### Changed
