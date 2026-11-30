@@ -2,7 +2,7 @@
 name: finalize
 description: Integration or handoff decision for verified work, based on actual Git state and evidence. Use when verified work is ready for merging, pushing, opening a pull request, preserving or discarding a branch, or cleaning up its workspace.
 metadata:
-  version: "0.0.23"
+  version: "0.0.24"
 license: MIT
 ---
 
@@ -135,8 +135,14 @@ says why.
 
 The user's choice is authoritative. The one exception is a choice already made in context: a
 request phrased as implement this and open a pull request has already selected the PR path, and
-asking again is noise. A request to squash, merge the pull request, delete the branch, or
-switch back to the base has likewise selected `MERGE_ON_FORGE`.
+asking again is noise. A request to squash or merge the pull request has likewise selected
+`MERGE_ON_FORGE`. A request to switch back to the base or to delete a branch does not carry merge
+authorization: map each to its own operation (switch, delete remote branch, delete local branch,
+remove workspace) under its own contract and the current Git state. Against an open, unmerged pull
+request, switch only and do not merge. Against an already merged pull request, verify the
+preservation conditions and clean up without merging again. A request to merge and delete the
+branch authorizes both after the required gates. Ask only for a decision without which the
+request cannot be carried out, and complete the parts that are already authorized.
 
 - `MERGE_LOCALLY` succeeds when the merge completed, the integrated tree earned a fresh `PASS`,
   and any permitted cleanup has run.

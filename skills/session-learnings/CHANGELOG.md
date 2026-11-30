@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.21] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+1. Triage for a target in another repository: check the default branch ref instead of the clone's working tree (no fetch), read that repository's instructions and put what the edit requires into the item, use a new worktree when the clone holds another session's work, and report those worktrees (ihororlovskyi/skills-aiassist#82).
+2. Triage compares the notes with the shown list, names vanished notes with their fate, and keeps a note declined by another session declined; the report lists notes handled meanwhile. The `applied.md` trail is not added (ihororlovskyi/skills-aiassist#119).
+3. Triage offers a higher-rung item with code as its own delivery item apart from prose lines (ihororlovskyi/skills-aiassist#123).
+4. Chain size recipe for a draft: size on disk plus `len(draft.encode())`, taken before writing (ihororlovskyi/skills-aiassist#104).
+
 ## [0.0.20] - 2026-12-01 - [0.0.117]
 
 ### Changed

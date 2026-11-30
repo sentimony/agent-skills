@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.21] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+1. Deferred evidence is recorded as pending behavioral evidence with task, criterion and owner and handed to the final gate; the review source read is bounded to the named source and its context (ihororlovskyi/skills-aiassist#96).
+
 ## [0.0.20] - 2026-11-16 - [0.0.114]
 
 ### Changed

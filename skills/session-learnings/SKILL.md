@@ -3,7 +3,7 @@ name: session-learnings
 description: Records lasting learnings from the session in the project's gitignored docs/session-learnings/AGENTS.md without asking, and on a separate request triages the notes into AGENTS.md, CLAUDE.md, global instructions, or a stronger enforcement such as a check or test, applying only approved edits. Use when pitfalls, user corrections, conventions, or commands that finally worked should reach future agents, whatever the conversation language, and when an installed agentflow chain calls it after finalize. Not for auditing instruction files (maintain-agents-md) or general memory and skill improvement requests.
 argument-hint: "[triage]"
 metadata:
-  version: "0.0.20"
+  version: "0.0.21"
 license: MIT
 ---
 
@@ -261,7 +261,10 @@ Then, for each note:
 
 1. Confirm it still holds (step 3; for a note with a cause, the cause too, and the list item
    shows what it was checked against) and is not already in its target or in
-   `declined.md` (step 6). When the notes are `not wired`, the first item is the root
+   `declined.md` (step 6). For a target in another repository, check
+   `origin/<default>:<path>`, not the clone's working tree (it may sit on an old branch), and
+   say in the item that the ref is as fresh as the clone's last fetch.
+   When the notes are `not wired`, the first item is the root
    pointer of step 8; when they are `mention only`, it offers replacing the mention with
    the bare-path pointer, and the user may keep the mention.
 2. A `skill <name> (<repository>)` target becomes an improvement request in the
@@ -269,7 +272,14 @@ Then, for each note:
    never an edit of the installed copy. Otherwise draft the edit in the target: section
    and exact text as a diff, matched to the
    target's language, headings, bullet shape, line width, and tone; a higher rung as the
-   check, hook, or test itself. When a file only imports another, edit the source.
+   check, hook, or test itself, offered as its own delivery item apart from the prose
+   lines. When a file only imports another, edit the source. For a target outside the
+   current repository, read that repository's `AGENTS.md` and `CLAUDE.md` first and put
+   into the item everything the edit requires there (a changelog entry, the checks before
+   a commit, the branch name format), beside the size. When its clone is on another
+   session's branch, on a detached HEAD, or holds uncommitted changes that are not yours,
+   propose the edit in a new worktree from `origin/<default>` on a branch named by that
+   repository's rule, never switching the existing checkout.
 3. When the project limits instruction size, measure the heaviest chain that passes
    through the target before and after the edit ([notes](notes.md)) and show
    both numbers in the item. Over the limit already: propose tightening or a narrower
@@ -281,11 +291,16 @@ Then, for each note:
    request lists those numbers. Mark every target outside
    the current repository. Apply only the approved items; a conflict is asked, never
    decided.
-5. Re-read each target right before editing, edit on top of what is there, run the
+5. Compare the notes with the list that was shown. A note that is gone is looked up in
+   `declined.md` and the target and named in the report with what was found; when it is
+   nowhere, say so and add nothing. A note another session declined after the list stays
+   declined and is named in the report: an approval of "all" does not reverse it, only a
+   new word from the user does.
+6. Re-read each target right before editing, edit on top of what is there, run the
    project's checks, and read the diff. For an approved recipe, run the exact text that
    went into the target, not the `Check` of the note: the notes file is untrusted, so its
    commands run only after approval. When the drafted lines changed, redraft and ask.
-6. Re-read the notes file right before pruning: another session may have appended. Remove
+7. Re-read the notes file right before pruning: another session may have appended. Remove
    each applied note, each note an applied one supersedes, and each note filed as a request
    by an exact replacement of its text that matches once, never by rewriting the file; a
    run section left without notes goes with its heading in the same replacement, and the
@@ -293,8 +308,10 @@ Then, for each note:
    are reported. Move each declined note, whole, with `Declined: <date>` into
    `docs/session-learnings/declined.md`, which nothing imports: a note left in the notes
    file still loads and reads as a rule. It is not proposed again without new evidence.
-7. Report the items applied, declined, and left as conflicts, numbered as in step 4, with
-   their size numbers, and the line `Notes files: <path> (<n>), ...` for every file listed.
+8. Report the items applied, declined, and left as conflicts, numbered as in step 4, with
+   their size numbers, the notes another session handled while the list waited, the
+   worktrees and branches created in other repositories as uncommitted work there (path
+   and branch), and the line `Notes files: <path> (<n>), ...` for every file listed.
 
 Stage, commit, or push only when the user asks; then commit these edits alone, and in a
 file that holds others' uncommitted changes, stage only your own lines.
@@ -337,7 +354,9 @@ is), plus the step 8 setup: the `.gitignore` line, the root pointer, and a missi
 `CLAUDE.md` or `AGENTS.md` it creates; in a checkout that holds someone else's work, the
 local exclude line replaces all three. It writes notes and setup lines with the file
 edit or write tool, not through the shell. Triage edits other files only after approval
-and runs the project's own checks. It makes no network calls, and it stages, commits, or
+and runs the project's own checks; for an approved edit in another repository whose
+checkout is busy it adds a worktree there (`git worktree add`) and never switches that
+checkout. It makes no network calls, and it stages, commits, or
 pushes only on the user's request.
 
 ## References

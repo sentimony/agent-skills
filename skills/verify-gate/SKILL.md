@@ -2,7 +2,7 @@
 name: verify-gate
 description: Evidence-backed pass or fail verdict on a completion claim. Use when work is about to be called done, fixed, ready, or mergeable, before a merge or pull request, a branch finish, or a handoff report.
 metadata:
-  version: "0.0.16"
+  version: "0.0.17"
 license: MIT
 ---
 
@@ -79,7 +79,7 @@ states when a branch verification carries over to its merge commit.
 
 ## 4. Require fresh evidence
 
-Each selected check needs a completed run in this verification pass, after the last
+Each selected check needs a completed run accepted in this verification pass, after the last
 relevant change, against the resolved current tree with matching inputs and conditions,
 and an interpretation of its full output, exit status, failures, skips, and coverage
 limits. A running, truncated, skipped, or empty check cannot prove its intended claim.
@@ -91,10 +91,16 @@ environment, or acceptance boundary stales affected evidence; rerun those checks
 and check records, see `## Attributable evidence` and `## Staleness propagation` in
 [evidence-provenance.md](evidence-provenance.md).
 
-Do not rerun a check for ceremony. Evidence already collected in this pass stays valid
-while the tree identity, inputs, and conditions it ran against are unchanged, so cite it
-instead of repeating it. Record a capture time only when the claim depends on time or
-environment state; tree identity, inputs, command, and result are the freshness proof.
+Do not rerun a check for ceremony. Evidence already collected stays valid while the tree
+identity, inputs, and conditions it ran against are unchanged, so cite it instead of repeating
+it. This includes an attributable check run earlier, such as by an executor, when the current
+controller has directly inspected its output, identity, relevant inputs, and coverage
+(`Attributable evidence` in [evidence-provenance.md](evidence-provenance.md)); "in this
+pass" means accepted in this pass, not necessarily run in it. Decide reuse per claim by the
+inputs it depends on, not by a shared `HEAD`: a changed dependency stales its checks, an
+unrelated change leaves them valid, and a new or changed acceptance criterion does not inherit an
+earlier `PASS`. Record a capture time only when the claim depends on time or environment
+state; tree identity, inputs, command, and result are the freshness proof.
 
 ## 5. Check verification equivalence
 
@@ -181,9 +187,11 @@ impact without requiring the entire repository suite for every change.
 For delegated implementation, the controller inspects the integrated diff and current
 tree and obtains final authoritative evidence directly. Implementer reports help locate
 checks; their success statements cannot establish the final verdict. Inspect attributable
-command output or runtime evidence independently and rerun the selected final checks on
-the integrated target. Repeating every local micro-test is unnecessary when the final
-selection covers its claims and affected interactions. The active executor owns dispatch.
+command output or runtime evidence independently and obtain the selected final checks on
+the integrated target. Step 4 reuse applies: an executor's run counts only when it ran against
+that identical tree and the controller inspected it; otherwise rerun it. Repeating every local
+micro-test is unnecessary when the final selection covers its claims and affected
+interactions. The active executor owns dispatch.
 
 ## 11. Run checks in useful order
 

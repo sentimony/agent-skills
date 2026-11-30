@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.21] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+- Step 2 sets the order for the secret scan: `git diff --stat` and a pattern scan that prints only path and line come before the diff is read (ihororlovskyi/skills-aiassist#158).
+- A model name or family that belongs to one reviewer selects that reviewer without `--agent`, and a requested count with a goal is an upper bound that stops when the goal is met, with the Auto Reviewer goal mapped to the brief's verdicts (ihororlovskyi/skills-aiassist#103).
+
 ## [0.0.20] - 2026-12-01 - [0.0.117]
 
 ### Changed

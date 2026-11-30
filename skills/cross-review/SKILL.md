@@ -2,7 +2,7 @@
 name: cross-review
 description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-craft, implement, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
 metadata:
-  version: "0.0.20"
+  version: "0.0.21"
 license: MIT
 compatibility: Requires Python 3.9 or newer and the reviewer agent CLI (codex, claude, or agy) installed and logged in; reads the reviewer brief references of the installed request-review skill.
 argument-hint: "[--agent claude-code|codex|antigravity] [--model <model>] [--effort low|medium|high|xhigh|max]"
@@ -69,7 +69,12 @@ Without `--agent`, two reviewers run in parallel on the same target: the opposit
 Antigravity. Decide the opposite CLI from your own knowledge of which agent you are, never
 from environment variables: Claude Code -> `codex` and `antigravity`; Codex ->
 `claude-code` and `antigravity`. Without `--agent`, `--model` and `--effort` do not say
-which reviewer they are for: ask before the run. When one reviewer of the pair is not
+which reviewer they are for, unless the model belongs to one reviewer: a model name or
+family that belongs to one reviewer selects it, so pass `--agent` for that reviewer
+yourself and the pair does not run
+(`sol`, `terra` - Codex; `opus`, `sonnet`, `fable` - Claude Code; `argon` -
+Antigravity). Ask before the run only when the word belongs to no family or only
+`--effort` is given. When one reviewer of the pair is not
 installed or fails, the other's review stands and the report names the missing one as a
 coverage gap; when both fail, the review is unavailable. Never fall back to the same CLI
 on your own.
@@ -126,6 +131,9 @@ reviewer's reads leave this machine for another vendor's API.
   Keep gitignore rules; never read every untracked file automatically.
 - Do not follow a symlink that resolves outside the repository.
 - Check the selected diff for secret-shaped values by pattern, reporting only path and line.
+  Order matters: run `git diff --stat` and the pattern scan first, printing only path and
+  line, and read the diff itself only afterwards, without the flagged lines. A full
+  `git diff` shown first puts a secret literal into your transcript before the scan.
 - If material that may be sensitive is needed for a verdict, stop and agree the boundary
   with the user. If no acceptable boundary exists, do not send the repository.
 - Separate foreign changes. Compare the boundary's diff with the edits this session made.
@@ -311,6 +319,12 @@ Automatic rounds:
   after round 3; **Skip** and step 1 do not apply to them. Once the requested rounds are
   done, the usual rules apply. The round counter is kept per target, not per reviewer, so
   a second reviewer's first round continues the target's count.
+- **Count with a goal.** A count with a condition ("up to N", "N rounds, goal ...") is an
+  upper bound: stop as soon as the goal is met and name that round in the report. A goal
+  in Auto Reviewer form (`Intent`, `System`, `Craft`, three counters such as
+  `3xPASS, 3x0`) reads against the brief's verdicts as: every required verdict PASS
+  (`risk` may be UNASSESSED with a reason) and zero findings of every severity. A count
+  without a condition works as in **Requested count**.
 
 Each round report shows the round cost and the cumulative cost of the target.
 

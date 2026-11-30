@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.24] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+1. A request to switch back or delete a branch no longer implies MERGE_ON_FORGE; each request maps to its own operation (ihororlovskyi/skills-aiassist#98).
+
 ## [0.0.23] - 2026-11-16 - [0.0.114]
 
 ### Changed

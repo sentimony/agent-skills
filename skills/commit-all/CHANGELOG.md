@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.24] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+1. Step 4: editor and IDE settings directories (`.vscode/`, `.idea/`, `.zed/`) not in `.gitignore` go into the commit when the run has no `session` limit, and the report names them (ihororlovskyi/skills-aiassist#230).
+
 ## [0.0.23] - 2026-12-01 - [0.0.117]
 
 ### Changed
