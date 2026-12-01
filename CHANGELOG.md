@@ -6,6 +6,22 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.118] - 2026-12-01
+
+### Changed
+
+1. `commit-all` 0.0.24: editor settings directories (`.vscode/`, `.idea/`, `.zed/`) go into a commit that has no `session` limit, and the report names them (ihororlovskyi/skills-aiassist#230).
+2. `cross-review` 0.0.21: the secret scan runs before the diff is read; a model name or family that belongs to one reviewer selects it without `--agent`; a requested count with a goal stops when the goal is met (ihororlovskyi/skills-aiassist#158, #103).
+3. `session-learnings` 0.0.21: triage of a target in another repository (default-branch check, that repository's rules, a new worktree), notes that vanished or were declined by another session, a separate delivery item for code, and the chain-size recipe for a draft (ihororlovskyi/skills-aiassist#82, #119, #123, #104).
+4. `maintain-agents-md` 0.0.29: a deferred recommendation carries a measurable condition, each recommendation gets one of three states, and a directory split is judged after the stale fixes (ihororlovskyi/skills-aiassist#132, #148).
+5. `scope-triage` 0.0.22: Route B is a checkable compatibility question, an override holds for the rest of the same task, and a non-interactive run proceeds on Route B when it can check the question itself (ihororlovskyi/skills-aiassist#87).
+6. `finalize` 0.0.24: a request to switch back to the base or to delete a branch no longer selects `MERGE_ON_FORGE`; each request maps to its own operation (ihororlovskyi/skills-aiassist#98).
+7. `parallel-agents` 0.0.20: one invocation dispatches one wave and returns the remaining units to the controller; read-only help for an inline executor is apart from mutating delegation (ihororlovskyi/skills-aiassist#90).
+8. `request-review` 0.0.17: the result reports independence, and a same-implementer pass leaves a required independent review open (ihororlovskyi/skills-aiassist#95).
+9. `received-review` 0.0.21: deferred evidence stays pending behavioral evidence with task, criterion and owner and goes to the final gate; the read of a review source is bounded to the named source and its context (ihororlovskyi/skills-aiassist#96).
+10. `verify-gate` 0.0.17: an attributable check run earlier can be accepted by the controller, reuse is decided per claim, and the capture-time rule is the same in the body and the reference (ihororlovskyi/skills-aiassist#97).
+11. `dashfix` 0.0.21: guidance for a single dash with no partner and a comma before `so` or `but` (ihororlovskyi/skills-aiassist#157).
+
 ## [0.0.117] - 2026-12-01
 
 ### Changed

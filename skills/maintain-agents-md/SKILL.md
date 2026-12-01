@@ -3,7 +3,7 @@ name: maintain-agents-md
 description: Create, audit and maintain repository agent instructions and context architecture. Use when working on AGENTS.md, CLAUDE.md, .claude/rules/, or instruction-related SKILL.md content - always-loaded context cost, stale, duplicated or conflicting instructions, agent memory drift. Not for human-facing docs or skill authoring (skill-crafting).
 argument-hint: "[audit]"
 metadata:
-  version: "0.0.28"
+  version: "0.0.29"
 license: MIT
 ---
 
@@ -242,7 +242,9 @@ like with like and never label a byte count as a character count.
 When the always-loaded surface approaches its platform limit (Codex
 `project_doc_max_bytes` measured on the deepest root-to-cwd chain, or a budget the
 repository sets for itself), evaluate a directory-scoped split before proposing
-semantic compression. Compression trades information for bytes; a split trades
+semantic compression. Fix the stale content the audit found first, measure the chains
+again, and judge the split against that size, not the size before the fixes.
+Compression trades information for bytes; a split trades
 auto-loading for bytes and usually costs less. The split procedure, its minimum-size
 criterion and the Claude Code / Codex trade-off are in the root section of
 `assessment-criteria.md`; an over-budget root is a root finding even when
@@ -322,6 +324,10 @@ propose a move.
 Give each finding an action of one of two classes: a verbatim move (the text does not
 change, the target is named) or a content change (compression, removal, new wording).
 
+A recommendation whose action is "later" (for example, split when the chain margin gets
+tight) carries a measurable condition (chain bytes, a new owner directory, a rule count)
+with its current value beside it. Without a condition it is a note, not a recommendation.
+
 ### Phase 5: Proposed changes
 
 Show each recommendation from the report as a concrete diff or before/after fragment.
@@ -347,6 +353,10 @@ When a Codex budget is in play, run the size preflight in
 diffs: the measured before/after size of the largest affected chain, the governing limit
 and the headroom go with the diffs, and a diff that crosses the limit is shown together
 with a compensating diff or a separate budget decision, never as ready to apply.
+
+Ask for one state per recommendation in the same list as the diffs: apply, defer until its
+condition, or decline. A deferred or declined recommendation is not left as an open
+owner decision.
 
 Then ask for confirmation. Apply nothing until the user approves; if they approve a
 subset, apply only that subset. Approval given on the Phase 4 report, before any diff,

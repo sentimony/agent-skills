@@ -2,7 +2,7 @@
 name: commit-all
 description: Commit all current changes at once with a generated message. Use through /commit-all when the user gives no commit message of their own.
 metadata:
-  version: "0.0.23"
+  version: "0.0.24"
 license: MIT
 disable-model-invocation: true
 argument-hint: "[dry-run] [push|pr|pr-draft] [main] [session|repo] [<path>...]"
@@ -224,6 +224,11 @@ Arguments:
    scripts, and files that may hold secrets; ask about them instead of staging blindly.
    Local tooling that is plainly not part of the work (`.envrc`, directories of generated
    output) is excluded without stopping; name each excluded path in the progress update.
+   Editor and IDE settings directories (`.vscode/`, `.idea/`, `.zed/`) are a separate case,
+   because some projects commit them on purpose: when they are not in `.gitignore` and the run
+   has no `session` limit, the files go into the commit and the report names them in one line.
+   A file there that holds home-directory paths or tokens falls under the secrets rule above.
+   With the session limit they stay out and are named.
    Any other untracked file unrelated to the session's changes (screenshots, dumps,
    exports) is a question too; with the session limit it stays out and is named.
 5. **Generate the message.** One imperative summary line of at most 72 characters: count its

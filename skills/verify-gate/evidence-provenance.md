@@ -6,7 +6,9 @@ several checks without losing the relationship between claims and evidence.
 ## Attributable evidence
 
 For each check, record its claim, the exact command and working directory or manual
-observation procedure, completion time, result summary, exit status where applicable,
+observation procedure, completion time when the claim depends on time or environment state
+(otherwise tree identity, inputs, command, and result are the freshness proof), result
+summary, exit status where applicable,
 and tree identity. Include relevant environment, configuration, inputs, service or job
 identity, and test selection. Account for skips, missing coverage, and partial output.
 

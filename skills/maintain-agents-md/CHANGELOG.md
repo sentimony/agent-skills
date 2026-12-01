@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.29] - 2026-12-01 - [0.0.118]
+
+### Changed
+
+1. Phase 4: a "later" recommendation carries a measurable condition and its current value; Phase 5: each recommendation gets one of three states (apply, defer until its condition, decline); recording the deferred and declined ones is not added (ihororlovskyi/skills-aiassist#132).
+2. Phase 3: stale fixes come first, the chains are measured again, and the directory-scoped split is judged against that size (ihororlovskyi/skills-aiassist#148).
+
 ## [0.0.28] - 2026-12-01 - [0.0.117]
 
 ### Changed

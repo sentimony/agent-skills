@@ -3,7 +3,7 @@ name: dashfix
 description: Plain hyphen instead of typographic dashes, in text of any language. Use when writing or substantively editing project prose (docs, READMEs, UI copy), or when asked to audit, count, score, or clean up dashes.
 argument-hint: "[audit]"
 metadata:
-  version: "0.0.20"
+  version: "0.0.21"
 license: MIT
 ---
 
@@ -85,8 +85,12 @@ rows could apply, or the mark would drop a relation the dash carried, keep ` - `
 | expansion: the second part explains, defines, or lists the first | colon after a complete clause, else commas or parentheses | the first part announces what follows |
 | next thought: the second part starts a new point | period | two claims, two sentences |
 | linked clauses: two independent clauses that belong together and carry no implied relation | semicolon, or a period where the project avoids semicolons | a comma would splice them |
-| hidden logic: the second part reads as a reason, result, contrast, condition, or sequel of the first | the connecting word if the context states it, else keep ` - ` | a semicolon or period drops the relation; never invent logic |
+| hidden logic: the second part reads as a reason, result, contrast, condition, or sequel of the first | the connecting word if the context states it (with a comma before `so` or `but` between independent clauses), else keep ` - ` | a semicolon or period drops the relation; never invent logic |
 | overloaded: two or more dash inserts or breaks (a pair counts once), or a substitute fails | minimal rewrite | see below |
+
+A single dash with no partner (`fast — and safe`) is read by the same relation. When it
+introduces a closing exception (`except on Windows, where ...`), use a comma: parentheses
+would demote the exception to a remark.
 
 Two cases have one fix only: a range of numbers, dates, or versions takes an unspaced
 hyphen (`3-5`, `2024-2026`), and a minus sign in prose takes a hyphen. A dash written

@@ -2,7 +2,7 @@
 name: request-review
 description: Independent code review of an implementation against its requirements and the Git diff. Use when a completed or partially committed implementation, committed or in the working tree, needs that review.
 metadata:
-  version: "0.0.16"
+  version: "0.0.17"
 license: MIT
 ---
 
@@ -146,7 +146,9 @@ Use the brief rules in `reviewer-brief.md`. Give the reviewer:
 
 Request a fresh reviewer identity or session when the harness supports it. If the same
 logical implementer must perform the pass, minimize implementation narrative and label
-the result as a fresh review pass rather than a fully independent review. Select reviewer
+the result as a fresh review pass rather than a fully independent review. A caller that requires
+independent review treats this result as partial evidence: its review requirement stays open even
+when every verdict is `PASS`. Select reviewer
 strength proportionally when model selection is available. If the harness lacks these
 capabilities, degrade gracefully and state the limitation.
 
@@ -165,7 +167,11 @@ Requirements/spec compliance, Scope compliance, Code/engineering quality, and Ri
 concerns, and say whether the boundary and major changed components were inspected. A
 gap such as an unassessed migration rollback, security property, or relevant untracked
 file stays visible: the affected verdict is `UNASSESSED` (or `FINDINGS` when the gap is a
-defect), never a full `PASS`. `No comments` without verdicts is incomplete.
+defect), never a full `PASS`. `No comments` without verdicts is incomplete. Also report
+`independence` (`independent` or
+`same_implementer`, with the reason for any degradation). For a degraded review, name the next
+action: an available independent reviewer, or an explicit statement of the gap; do not launch a
+reviewer unchecked and do not discard the useful local findings.
 
 Each meaningful finding needs severity (`Critical`, `Important`, or `Minor`), location,
 issue, impact on a requirement or risk, checkable evidence, and an optional suggested
@@ -179,7 +185,7 @@ Before handing off, check that the result contains:
 
 - the exact target identity reviewed;
 - explicit requirements, scope, engineering, and applicable risk verdicts, with findings
-  separated from optional suggestions;
+  separated from optional suggestions, and the `independence` value from step 6;
 - coverage of the requested boundary, requirements, and major components;
 - gaps and limitations, and no implementation changes made by the reviewer.
 

@@ -35,6 +35,7 @@ Return a concise structured result with:
 
     Target reviewed:
     Coverage:
+    Independence: independent | same_implementer (reason when degraded)
     Requirements/spec compliance: PASS | FINDINGS | UNASSESSED
     Scope compliance: PASS | FINDINGS | UNASSESSED
     Code/engineering quality: PASS | FINDINGS | UNASSESSED

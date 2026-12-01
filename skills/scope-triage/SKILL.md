@@ -2,7 +2,7 @@
 name: scope-triage
 description: Classify a request and settle design before code. Use when a request needs design decisions - new features, product or UX behavior, architecture changes, unclear success criteria, or two materially different approaches. Specified mechanical refactors, localized fixes with known behavior, and single-outcome config changes go straight to implementation.
 metadata:
-  version: "0.0.21"
+  version: "0.0.22"
 license: MIT
 ---
 
@@ -52,20 +52,28 @@ Do this before any other action, in a single turn, for every request that activa
 - you are not widening scope or adding behavior of your own;
 - every assumption affecting the result is marked `verified`.
 
-**Route B (light spec) - the boundary:** Route A conditions hold, but the change is large-scale
-(a migration, many consumers) or exactly one compatibility question is open.
+**Route B (light spec) - the boundary:** the target outcome and product behavior are settled and
+no product, UX, or architectural choice is open, so every Route A condition holds except full
+verification: the change is large-scale (a migration, many consumers) or exactly one factual
+compatibility question is open. Check that question in the repository, a lockfile, or the
+dependency's documentation before choosing the route; an unknown fact is checkable, an unresolved
+owner decision is not. An unknown public contract or a policy choice is Route C.
 
-**Uncertainty rule:** any uncertainty about the classification means Route C. File count and line count
-are NOT criteria in either direction.
+**Uncertainty rule:** any uncertainty about the classification means Route C, except the single
+checkable compatibility question of Route B. File count and line count are NOT criteria in either
+direction.
 
-**User overrides, honored from the current message only:**
+**User overrides, honored from the current message and kept for the rest of the same task until
+the user withdraws them or the scope changes; a new task needs its own override:**
 
 - "skip design", "just do it", "no spec" → Route A is permitted despite doubt, but name in
   one sentence the risk this instruction takes off your hands.
 - "design this properly", "grill me", "full cycle" → Route C regardless of classification.
 
 **Non-interactive runs** (CI, autonomous loop, subagent with no channel to the user) cannot run Route C.
-If classification yields Route A, proceed; otherwise stop and report the blocker. Do NOT guess past it.
+If classification yields Route A, proceed; Route B proceeds too when its single open question is a
+fact you can check yourself, and stops when that question needs the user. Otherwise stop and report
+the blocker. Do NOT guess past it.
 
 ## Route A - Direct Implementation
 
