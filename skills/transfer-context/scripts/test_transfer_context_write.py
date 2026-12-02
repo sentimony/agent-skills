@@ -81,6 +81,8 @@ class WriteTests(unittest.TestCase):
                               'invalid status JSON'),
             'top level list': (str(self.sessions_file([], 'e.json')), 'invalid status JSON'),
             'top level null': (str(self.sessions_file('null', 'f.json')), 'invalid status JSON'),
+            'NaN value': (str(self.sessions_file('{"sessions": [{"session_id": "a", "task": "t", "family": "f", "model": "m", "effort": "e", "cli_session_id": "c", "state": "s", "alive": NaN}]}', 'g.json')), 'invalid status JSON'),
+            'deep nesting': (str(self.sessions_file('[' * 100000, 'h.json')), 'invalid status JSON'),
         }
         for name, (path, message) in cases.items():
             for command in ('facts', 'write'):

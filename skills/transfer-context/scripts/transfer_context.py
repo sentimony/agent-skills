@@ -238,6 +238,10 @@ def store_report(store, args):
             'run `migrate --dry-run`, then `migrate`' % store)
 
 
+def _reject_constant(name):
+    raise ValueError('nonstandard JSON constant ' + name)
+
+
 def capture_delegated(sessions_file):
     """Delegated sessions come from a status file given by the host, never from a launcher."""
     if sessions_file is None:
@@ -254,11 +258,11 @@ def capture_delegated(sessions_file):
     except (OSError, UnicodeError) as exc:
         raise ValidationError(label + ': cannot read the file (' + exc.__class__.__name__ + ')')
     try:
-        sessions = json.loads(raw)['sessions']
+        sessions = json.loads(raw, parse_constant=_reject_constant)['sessions']
         if not isinstance(sessions, list):
             raise ValueError('sessions is not a list')
         return [{key: session[key] for key in fields} for session in sessions]
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, RecursionError):
         raise ValidationError(label + ': invalid status JSON; expected {"sessions": [{' +
                               ', '.join(fields) + '}]}')
 
