@@ -62,7 +62,7 @@ agy plugin install https://github.com/sentimony/skills/tree/v0.0.120
 | 27 | `maintain-agents-md` <sup>[0.0.29](skills/maintain-agents-md/SKILL.md)</sup> | Create and audit AGENTS.md, CLAUDE.md and agent instructions. |
 | 28 | `secret-hygiene` <sup>[0.0.10](skills/secret-hygiene/SKILL.md)</sup> | Keep credential values out of agent output. |
 | 29 | `session-learnings` <sup>[0.0.22](skills/session-learnings/SKILL.md)</sup> | Record session learnings for future agents. |
-| 30 | `transfer-context` <sup>[0.0.13](skills/transfer-context/SKILL.md)</sup> | Save and resume work across agent sessions. |
+| 30 | `transfer-context` <sup>[0.0.14](skills/transfer-context/SKILL.md)</sup> | Save and resume work across agent sessions. |
 | 31 | `skills-workflow` <sup>[0.0.1](skills/skills-workflow/SKILL.md)</sup> | Index of the skills plugin workflow: which skill follows which. |
 
 ## Skills Workflow
