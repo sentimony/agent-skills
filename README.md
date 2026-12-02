@@ -26,7 +26,7 @@ codex plugin add skills@sentimony
 For Antigravity, install from the repository URL; the `/tree/<tag>` form pins a release:
 
 ```bash
-agy plugin install https://github.com/sentimony/skills/tree/v0.0.120
+agy plugin install https://github.com/sentimony/skills/tree/v0.0.121
 ```
 
 ## Skills
@@ -41,7 +41,7 @@ agy plugin install https://github.com/sentimony/skills/tree/v0.0.120
 | 6 | `worktree-isolation` <sup>[0.0.19](skills/worktree-isolation/SKILL.md)</sup> | Pick the safest workspace: in place or a Git worktree. |
 | 7 | `parallel-agents` <sup>[0.0.22](skills/parallel-agents/SKILL.md)</sup> | Run independent units of work concurrently through agents. |
 | 8 | `tdd` <sup>[0.0.22](skills/tdd/SKILL.md)</sup> | Red-green-refactor development with meaningful failing tests first. |
-| 9 | `cross-review` <sup>[0.0.22](skills/cross-review/SKILL.md)</sup> | Second-opinion review by other agent CLIs. |
+| 9 | `cross-review` <sup>[0.0.23](skills/cross-review/SKILL.md)</sup> | Second-opinion review by other agent CLIs. |
 | 10 | `request-review` <sup>[0.0.19](skills/request-review/SKILL.md)</sup> | Independent review of a change against its requirements and diff. |
 | 11 | `received-review` <sup>[0.0.23](skills/received-review/SKILL.md)</sup> | Verify review findings before any fix. |
 | 12 | `debug` <sup>[0.0.26](skills/debug/SKILL.md)</sup> | Root-cause-first investigation of unexpected behavior. |
@@ -55,14 +55,14 @@ agy plugin install https://github.com/sentimony/skills/tree/v0.0.120
 | 20 | `playwright-debug` <sup>[0.0.21](skills/playwright-debug/SKILL.md)</sup> | Test and debug local web apps with Playwright. |
 | 21 | `agent-browser-debug` <sup>[0.0.12](skills/agent-browser-debug/SKILL.md)</sup> | Slash-only: debug local web apps with agent-browser. |
 | 22 | `commit-all` <sup>[0.0.25](skills/commit-all/SKILL.md)</sup> | Slash-only: commit all current changes without a message. |
-| 23 | `gh-switch` <sup>[0.0.15](skills/gh-switch/SKILL.md)</sup> | Keep the active GitHub account matching the project. |
+| 23 | `gh-switch` <sup>[0.0.16](skills/gh-switch/SKILL.md)</sup> | Keep the active GitHub account matching the project. |
 | 24 | `frontend-craft` <sup>[0.0.18](skills/frontend-craft/SKILL.md)</sup> | Design and build user-facing interfaces. |
 | 25 | `vitest` <sup>[0.0.20](skills/vitest/SKILL.md)</sup> | Configure, write and debug Vitest tests. |
 | 26 | `typescript` <sup>[0.0.24](skills/typescript/SKILL.md)</sup> | Fix compiler errors, tsconfig and typing problems. |
 | 27 | `maintain-agents-md` <sup>[0.0.29](skills/maintain-agents-md/SKILL.md)</sup> | Create and audit AGENTS.md, CLAUDE.md and agent instructions. |
 | 28 | `secret-hygiene` <sup>[0.0.10](skills/secret-hygiene/SKILL.md)</sup> | Keep credential values out of agent output. |
 | 29 | `session-learnings` <sup>[0.0.22](skills/session-learnings/SKILL.md)</sup> | Record session learnings for future agents. |
-| 30 | `transfer-context` <sup>[0.0.14](skills/transfer-context/SKILL.md)</sup> | Save and resume work across agent sessions. |
+| 30 | `transfer-context` <sup>[0.0.15](skills/transfer-context/SKILL.md)</sup> | Save and resume work across agent sessions. |
 | 31 | `skills-workflow` <sup>[0.0.1](skills/skills-workflow/SKILL.md)</sup> | Index of the skills plugin workflow: which skill follows which. |
 
 ## Skills Workflow
