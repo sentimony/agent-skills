@@ -2,7 +2,7 @@
 name: received-review
 description: Technical validation of review feedback before any fix. Use when code-review findings, PR comments, CI review output, or reviewer suggestions (human, subagent, GitHub, static analysis) need a verdict or disposition.
 metadata:
-  version: "0.0.21"
+  version: "0.0.22"
 license: MIT
 ---
 
@@ -41,7 +41,7 @@ BEFORE VERIFYING THAT THE FINDING IS VALID.
 Do not use this skill to obtain the initial review, invent a full implementation plan,
 diagnose an unknown failure from symptoms alone, run the final integrated verification,
 merge or clean a branch, or silently expand product scope. Those responsibilities belong
-to `request-review`, `plan-craft`, `debug`, `verify-gate`, and `finalize`
+to `request-review`, `plan-crafting`, `debug`, `verify-gate`, and `branch-finish`
 as applicable.
 
 Keep standalone use stateless. Do not create `.review-resolution/` or another persistent
@@ -203,7 +203,7 @@ Skepticism is a validation method, not a reason to dismiss a well-supported find
   findings after the root fix.
 - **Optional:** keep optional suggestions separate from findings and out of the accepted
   fix unless requirements or validated risk require them. A material scope expansion
-  returns to `scope-triage`, followed by `plan-craft` when planning depth is needed.
+  returns to `scope-triage`, followed by `plan-crafting` when planning depth is needed.
 
 The full rules and a grouping example are in
 [finding-classification.md](finding-classification.md),
@@ -232,7 +232,7 @@ Route uncertainty to the owner of the missing method:
 | Vitest collection, environment, mock, snapshot, or runner issue | `vitest` | It owns test-runner mechanics and test-quality details |
 | browser-runtime or interaction behavior | `debug` + `playwright-debug` | `debug` owns the causal model; `playwright-debug` supplies browser-runtime evidence |
 | visual, design, accessibility, or interaction-quality concern | `frontend-craft` | It owns design decisions and visual quality review |
-| architecture redesign, new product requirement, migration, or large scope increase | `scope-triage` then `plan-craft` | This skill records the finding and stops local patching |
+| architecture redesign, new product requirement, migration, or large scope increase | `scope-triage` then `plan-crafting` | This skill records the finding and stops local patching |
 
 Do not duplicate the full methodology of a routed skill inside this workflow.
 
@@ -331,7 +331,7 @@ evidence that the design, not the latest patch, is wrong. Keep this counter in t
 conversation, like the others.
 
 At the circuit breaker, record `REJECT`, `DEFER`, or `ESCALATE` with evidence, or route to
-`debug`, `scope-triage`, or `plan-craft`. The outcome conditions, stagnation signals,
+`debug`, `scope-triage`, or `plan-crafting`. The outcome conditions, stagnation signals,
 and loop record are in [resolution-loops.md](resolution-loops.md),
 `## Bounded convergence`.
 
@@ -352,7 +352,7 @@ resolution evidence to `verify-gate`.
 | Need | Compose with | Ownership boundary |
 | --- | --- | --- |
 | obtain independent findings | `request-review` | It defines review scope, brief, reviewer independence, and finding quality |
-| inline plan execution | `implement` | It owns implementation execution; this skill defines what an accepted review fix must resolve |
+| inline plan execution | `inline-plan-dev` | It owns implementation execution; this skill defines what an accepted review fix must resolve |
 | subagent plan execution | `subagents-implement` | It owns task ledger, implementer assignment, orchestration, and who performs the fix |
 | final integrated proof | `verify-gate` | It owns authoritative current-tree verification and completion claims |
 | root-cause investigation | `debug` | It owns causal diagnosis and investigation limits |
@@ -361,10 +361,10 @@ resolution evidence to `verify-gate`.
 | TypeScript mechanics | `typescript` | It owns compiler, module resolution, and configuration details |
 | browser evidence | `playwright-debug` | It owns Playwright and runtime browser observation |
 | visual or design evidence | `frontend-craft` | It owns frontend design judgment and visual quality methodology |
-| material scope or architecture change | `scope-triage` / `plan-craft` | They own route selection, design decisions, and implementation planning |
+| material scope or architecture change | `scope-triage` / `plan-crafting` | They own route selection, design decisions, and implementation planning |
 | isolated workspace | `worktree-isolation` | It owns workspace selection, creation, provenance, and readiness |
 | independent parallel review units | `parallel-agents` | It owns concurrency and isolation; collect results here for finding adjudication |
-| branch merge, PR, or cleanup | `finalize` | It owns branch lifecycle and integration outcomes |
+| branch merge, PR, or cleanup | `branch-finish` | It owns branch lifecycle and integration outcomes |
 
 `subagents-implement` may resume an implementer for an accepted fix after this skill defines
 the required resolution. `parallel-agents` may collect independent specialist observations,

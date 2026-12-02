@@ -2,7 +2,7 @@
 name: tdd
 description: Red-green-refactor development with meaningful failing tests first. Use when implementing testable behavior changes - new features, bug fixes or refactors with observable contracts. Not for purely mechanical edits without behavior changes.
 metadata:
-  version: "0.0.20"
+  version: "0.0.21"
 license: MIT
 ---
 
@@ -249,8 +249,8 @@ Each mode in full: [test-quality.md](test-quality.md).
 
 | Concern | Owner |
 | --- | --- |
-| Required outcome, acceptance criteria, scope, and file map | `plan-craft` (`agentflow` or `skills` plugin) |
-| Task ordering, execution mode, task ledger, and subagent orchestration | `implement` (`agentflow` or `skills` plugin) or `subagents-implement` |
+| Required outcome, acceptance criteria, scope, and file map | `plan-craft` (`agentflow`) or `plan-crafting` (`skills` plugin) |
+| Task ordering, execution mode, task ledger, and subagent orchestration | `implement` (`agentflow`) or `inline-plan-dev` (`skills` plugin) or `subagents-implement` |
 | Test-first development of one behavior | `tdd` |
 | Root-cause investigation for an unexpected failure | `debug` |
 | Framework mechanics and project-specific test commands | Specialized project skill such as `vitest` |

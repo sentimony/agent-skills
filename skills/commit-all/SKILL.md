@@ -2,7 +2,7 @@
 name: commit-all
 description: Commit all current changes at once with a generated message. Use through /commit-all when the user gives no commit message of their own.
 metadata:
-  version: "0.0.24"
+  version: "0.0.25"
 license: MIT
 disable-model-invocation: true
 argument-hint: "[dry-run] [push|pr|pr-draft] [main] [session|repo] [<path>...]"
@@ -74,7 +74,7 @@ Arguments:
   not turn a ready one into a draft, and `pr` does not mark a draft ready.
 - Other actions after the commit in the arguments (merge, squash, branch deletion,
   switching to the default branch, deploys) are a separate request: commit first, then
-  hand them to `finalize` in the same turn, or to the commands the
+  hand them to `branch-finish` in the same turn, or to the commands the
   project's instructions name for deploys. This skill runs none of them itself.
 - A choice or condition the user phrased in the arguments in words ("in all repos where
   this session worked", "if it is main, create a branch") is a trusted answer to the
@@ -286,7 +286,7 @@ Arguments:
       `pr-draft` and an open pull request that is not a draft, add the line "PR stayed
       ready: `pr-draft` does not change its state" and name `gh pr ready <n> --undo` as the
       command the user can run to change it. Waiting for CI, requesting reviews and merging
-      stay with the user or `finalize`.
+      stay with the user or `branch-finish`.
 
 ## Mechanics
 
@@ -367,7 +367,7 @@ Arguments:
   With `push`, `pr` or `pr-draft`, step 8 adds `git push` (never `--force` or `--force-with-lease`),
   the account check, and `gh pr list`, `gh pr create` (with `--draft` for `pr-draft`) and `gh pr edit`; these are its only
   network calls. Other post-commit actions in the arguments do not widen this list; they
-  pass to `finalize`. It never passes `--no-verify`. Untracked files that may hold secrets
+  pass to `branch-finish`. It never passes `--no-verify`. Untracked files that may hold secrets
   are handled by step 4 of the workflow.
 
 ## Amend

@@ -199,7 +199,7 @@ stays with the controller and the downstream workflow:
 parallel implementation
 -> local isolated results
 -> controlled integration
--> finalize (`agentflow` or `skills` plugin) later
+-> finalize (`agentflow`) or branch-finish (`skills` plugin) later
 ```
 
 A worker never pushes its branch as a favor. Commit policy belongs to the caller: do not
