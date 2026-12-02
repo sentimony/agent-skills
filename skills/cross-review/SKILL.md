@@ -1,8 +1,8 @@
 ---
 name: cross-review
-description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-craft, implement, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
+description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-crafting, implement, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
 metadata:
-  version: "0.0.21"
+  version: "0.0.22"
 license: MIT
 compatibility: Requires Python 3.9 or newer and the reviewer agent CLI (codex, claude, or agy) installed and logged in; reads the reviewer brief references of the installed request-review skill.
 argument-hint: "[--agent claude-code|codex|antigravity] [--model <model>] [--effort low|medium|high|xhigh|max]"
@@ -46,9 +46,9 @@ this contract.
 | Trigger | Mode | On failure |
 | --- | --- | --- |
 | User explicitly asks for a cross-review or the other agent's opinion | as requested | report the reason and offer a same-host review through `request-review` |
-| `plan-craft` saved a plan that references a spec | `plan` | one line with the reason; the plan handoff continues |
-| `plan-craft` saved a plan without a spec | none | skip silently; an explicit user request still runs `plan` |
-| `implement` or `subagents-implement` reach the final review | `implementation` | one line with the reason; the final review runs through `request-review` |
+| `plan-crafting` saved a plan that references a spec | `plan` | one line with the reason; the plan handoff continues |
+| `plan-crafting` saved a plan without a spec | none | skip silently; an explicit user request still runs `plan` |
+| `inline-plan-dev` or `subagents-implement` reach the final review | `implementation` | one line with the reason; the final review runs through `request-review` |
 | User explicitly asks to review a change made from conversation requests, with no spec or plan | `implementation` | as for any explicit request |
 
 A cross-review never blocks a plan handoff. An automatic call that cannot run returns
@@ -95,8 +95,8 @@ both explicitly. `--model` and `--effort` replace them only when the user gives 
 Effort outside the five levels is not passed on: ask the user before the run. Model
 examples and the reviewer table are in
 [cli-runtime.md](cli-runtime.md); the runner does not validate model names, so
-a misspelled model fails inside the reviewer CLI. Automatic calls from `plan-craft`,
-`implement`, and `subagents-implement` use the defaults. Later rounds and `resume`
+a misspelled model fails inside the reviewer CLI. Automatic calls from `plan-crafting`,
+`inline-plan-dev`, and `subagents-implement` use the defaults. Later rounds and `resume`
 keep the agent, model, and effort of the first round unless the user gives new ones.
 
 ## Workflow
@@ -164,7 +164,7 @@ detection. Pass the boundary to the runner, which then computes the file list, t
 standard exclusions, and the fingerprint and appends them to the brief:
 
 - `--target working-tree BASE` - `git diff BASE` with selected untracked files; the
-  default for the final review, including after `implement` when the plan, spec, or
+  default for the final review, including after `inline-plan-dev` when the plan, spec, or
   fixes are still uncommitted, and for a later round with uncommitted fixes;
 - `--target range BASE..HEAD` - committed changes only;
 - `--target working-tree` - uncommitted changes against `HEAD`, the usual boundary of a
@@ -407,8 +407,8 @@ Limits:
 | --- | --- |
 | `request-review` | Owns implementation review methodology and the finding contract this skill copies into the brief; same-host fallback. |
 | `received-review` | Validates findings, chooses dispositions, fixes accepted findings, and decides on re-review. |
-| `plan-craft` | Calls `plan` mode after saving a plan that references a spec. |
-| `implement` | Calls `implementation` mode as the final review before `verify-gate`. |
+| `plan-crafting` | Calls `plan` mode after saving a plan that references a spec. |
+| `inline-plan-dev` | Calls `implementation` mode as the final review before `verify-gate`. |
 | `subagents-implement` | Calls `implementation` mode for the whole-branch review; per-task review stays with `request-review`. |
 | `secret-hygiene` | Governs what may enter the brief and how sensitive paths are reported. |
 | `verify-gate` | Produces completion evidence; a review verdict does not replace it. |

@@ -6,6 +6,13 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.119] - 2026-12-02
+
+### Changed
+
+1. `plan-craft` is renamed back to `plan-crafting` 0.0.33, `implement` to `inline-plan-dev` 0.0.26 and `finalize` to `branch-finish` 0.0.25 by directory rename, with no other content change; `plan-craft`, `implement` and `finalize` move to the `Deprecated` group. A recorded `implement` or `plan-execution` execution mode keeps working in `inline-plan-dev`. The `agentflow` plugin keeps its own `plan-craft`, `implement` and `finalize`.
+2. Mentions of the renamed skills are updated in `commit-all` 0.0.25, `cross-review` 0.0.22, `debug` 0.0.25, `parallel-agents` 0.0.21, `received-review` 0.0.22, `request-review` 0.0.18, `scope-triage` 0.0.23, `secret-hygiene` 0.0.10, `skill-crafting` 0.0.16, `subagents-implement` 0.0.28, `tdd` 0.0.21, `verify-gate` 0.0.18 and `worktree-isolation` 0.0.18.
+
 ## [0.0.118] - 2026-12-01
 
 ### Changed

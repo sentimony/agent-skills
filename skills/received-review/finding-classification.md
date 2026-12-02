@@ -178,7 +178,7 @@ fix. A local-looking change can have a larger impact than the reviewer's severit
 Keep optional suggestions separate from findings. A request to rewrite a module, add a new
 feature, or improve unrelated naming is not an accepted fix unless requirements or validated
 risk require it. A material scope expansion returns to `scope-triage`, followed by
-`plan-craft` when planning depth is needed.
+`plan-crafting` when planning depth is needed.
 
 ## Duplicates and contradictions
 

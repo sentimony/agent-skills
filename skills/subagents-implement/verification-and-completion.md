@@ -166,7 +166,7 @@ all tasks accepted
 ```
 
 `verify-gate` owns the authoritative completion verdict; this skill supplies fresh
-evidence to it and does not rule on its own work. `finalize` owns merge, cleanup and
+evidence to it and does not rule on its own work. `branch-finish` owns merge, cleanup and
 the branch lifecycle.
 
 These are two separate decisions. "Is this done" and "what happens to the branch now" have

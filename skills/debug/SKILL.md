@@ -2,7 +2,7 @@
 name: debug
 description: Root-cause-first investigation of unexpected technical behavior. Use when investigating bugs, regressions, failing tests, build or integration failures, flaky behavior or performance anomalies.
 metadata:
-  version: "0.0.24"
+  version: "0.0.25"
 license: MIT
 ---
 
@@ -22,8 +22,8 @@ removes the root cause?
 Enter through `specify` (agentflow) or `scope-triage` for a bug or failure request; inside
 an agentflow plan, a failing task enters from `implement`. Use this skill to explain WHY
 the behavior is broken. Keep product redesign, new architecture, and materially changed
-behavior in `specify` or `scope-triage`, followed by `plan-craft` (`agentflow` or
-`skills` plugin) when a plan is appropriate.
+behavior in `specify` or `scope-triage`, followed by `plan-craft` (`agentflow`) or
+`plan-crafting` (`skills` plugin) when a plan is appropriate.
 
 This skill owns:
 
@@ -272,7 +272,7 @@ category repeats without new evidence. Broaden the boundary, compare known-good 
 flow and lifecycle assumptions, and draw a small causal graph for a complex case. A series of fixes
 that exposes new coupling in the same abstraction is an architecture signal. If evidence points to a
 wrong abstraction, state ownership model, lifecycle assumption, or material redesign, return to
-`specify` or `scope-triage` and use `plan-craft` when needed. Do not hide an
+`specify` or `scope-triage` and use `plan-crafting` when needed. Do not hide an
 architecture change inside a bug fix.
 
 Mitigation and workaround have honest names:
@@ -288,17 +288,17 @@ Mitigation and workaround have honest names:
 
 | Need | Compose with | Boundary |
 | --- | --- | --- |
-| Scope or material design decision | `specify` or `scope-triage`, then `plan-craft` | They decide scope and plan; this skill investigates a failure inside that scope. |
+| Scope or material design decision | `specify` or `scope-triage`, then `plan-crafting` | They decide scope and plan; this skill investigates a failure inside that scope. |
 | Browser or runtime observation | `playwright-debug`, or `agent-browser-debug` when the user invoked `/agent-browser-debug` themselves | `playwright-debug` observes DOM, console, network, navigation, screenshots, and runtime signals; this skill explains the cause. When the user explicitly invoked `/agent-browser-debug`, that skill collects the browser evidence. |
 | Behavior regression | `tdd` | `tdd` owns RED/GREEN/REFACTOR; this skill supplies the causal model and corrected behavior. |
 | Vitest mechanics | `vitest` | It owns runner, selection, mocks, snapshots, and framework details. |
 | TypeScript or toolchain mechanics | `typescript` | It owns compiler, module resolution, and configuration specifics. |
 | Final verification | `verify` (agentflow) or `verify-gate` | It owns the authoritative completion matrix. An unclear gate failure re-enters this skill; after a fix, rerun the gate because prior evidence is stale. |
-| Plan execution failure | `implement` (`agentflow` or `skills` plugin), `subagents-implement` | The executor enters this skill for an unexpected failure and resumes the same task boundary after resolution. Execution state stays with the execution mode and debugging does not expand the plan silently. |
+| Plan execution failure | `implement` (`agentflow`) or `inline-plan-dev` (`skills` plugin), `subagents-implement` | The executor enters this skill for an unexpected failure and resumes the same task boundary after resolution. Execution state stays with the execution mode and debugging does not expand the plan silently. |
 | Review finding with unclear cause | `cr-received` (agentflow) or `received-review` | Preserve the finding ID and context, investigate here, then return the evidence and closure context. |
 | Independent evidence streams | `parallel-agents` | It owns independence assessment, isolation topology and bounded dispatch; this skill supplies the investigation domains. |
 | Safe workspace setup | `worktree-isolation` | It owns isolation; this skill records which workspace is running and inspected. |
-| Requesting review or finishing a branch | `cr-request` or `request-review`, `finalize` | They own review acquisition and integration decisions after the fix and verification evidence. |
+| Requesting review or finishing a branch | `cr-request` or `request-review`, `branch-finish` | They own review acquisition and integration decisions after the fix and verification evidence. |
 | UI/design problem | `frontend-craft` | It owns design decisions; use `playwright-debug` for browser runtime evidence and this skill for a technical failure mechanism. |
 
 For a web bug, the loop is:

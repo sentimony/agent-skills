@@ -2,7 +2,7 @@
 name: request-review
 description: Independent code review of an implementation against its requirements and the Git diff. Use when a completed or partially committed implementation, committed or in the working tree, needs that review.
 metadata:
-  version: "0.0.17"
+  version: "0.0.18"
 license: MIT
 ---
 
@@ -201,8 +201,8 @@ identity and result in the workflow's review record, not a persistent `.review/`
 | Skill | Composition |
 | --- | --- |
 | `scope-triage` | Routes the request and keeps review depth proportional to scope. |
-| `plan-craft` | Supplies approved intent, acceptance criteria, constraints, and non-goals. |
-| `implement` | Calls this after implementation; the fresh reviewer perspective matters when the executor and primary agent share a session. |
+| `plan-crafting` | Supplies approved intent, acceptance criteria, constraints, and non-goals. |
+| `inline-plan-dev` | Calls this after implementation; the fresh reviewer perspective matters when the executor and primary agent share a session. |
 | `subagents-implement` | Orchestrates task-scoped or whole-branch review through this canonical methodology. |
 | `received-review` | Verifies, accepts, rejects, defers, fixes, and re-reviews findings. |
 | `prose-craft` | Owns the audit of prose. For a text-only review (an article, a document, copy inside a component) keep this skill's contract and report the audit findings with severity `Critical`, `Important`, `Minor`; map the audit's `High`, `Medium`, `Low` to them in that order, and keep its ID, quote and editorial verdict fields. |
@@ -211,7 +211,7 @@ identity and result in the workflow's review record, not a persistent `.review/`
 | `debug` | Investigates a symptom or root cause when a finding needs diagnosis; this skill reports evidence and does not start an open-ended investigation. |
 | `playwright-debug` | Provides browser-runtime evidence for behavior that static review cannot establish. |
 | `frontend-craft` | Provides specialist UI, interaction, accessibility, and visual review when the change warrants it. |
-| `finalize` | Owns branch completion and integration decisions after review and verification. |
+| `branch-finish` | Owns branch completion and integration decisions after review and verification. |
 | `worktree-isolation` | Establishes isolation before work; this skill reports the actual current worktree state. |
 | `parallel-agents` | Supplies parallel orchestration only for justified independent review axes. |
 | `vitest` | Supplies Vitest-specific test mechanics when test quality needs specialist inspection. |

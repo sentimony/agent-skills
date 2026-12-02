@@ -11,9 +11,9 @@ A public collection of agent skills, published on
 | Skill | Use when |
 | --- | --- |
 | `scope-triage` | a request needs design decisions before code |
-| `plan-craft` | an approved design needs a multi-step implementation plan |
+| `plan-crafting` | an approved design needs a multi-step implementation plan |
 | `worktree-isolation` | deciding whether work needs an isolated workspace or worktree |
-| `implement` | executing a plan in the current session |
+| `inline-plan-dev` | executing a plan in the current session |
 | `subagents-implement` | executing a plan through coordinated subagents |
 | `parallel-agents` | several units of work might run concurrently through agents |
 | `tdd` | implementing testable behavior changes, test first |
@@ -22,7 +22,7 @@ A public collection of agent skills, published on
 | `cross-review` | a plan or implementation needs review by other agent CLIs (by default the opposite of Codex and Claude Code, plus Antigravity) |
 | `received-review` | review findings or PR comments need validation before any fix |
 | `verify-gate` | work is about to be called done, fixed, or mergeable |
-| `finalize` | verified work is ready to merge, push, open a PR, or discard |
+| `branch-finish` | verified work is ready to merge, push, open a PR, or discard |
 | `doc-preview` | a saved Markdown/JSON/YAML/TOML/CSV/text file needs an HTML preview and README index entry |
 | `prose-craft` | drafting or editing English or Ukrainian prose |
 | `dashfix` | writing prose or auditing typographic dashes |

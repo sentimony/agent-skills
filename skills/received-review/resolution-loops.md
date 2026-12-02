@@ -153,7 +153,7 @@ At the circuit breaker:
 stop patch churn
   -> record the evidence and attempted changes
   -> distinguish invalidity from unresolved cause
-  -> route to debug, scope-triage, plan-craft, or specialist review
+  -> route to debug, scope-triage, plan-crafting, or specialist review
   -> escalate material unresolved risk
 ```
 
@@ -162,7 +162,7 @@ At the circuit breaker, record one of these outcomes:
 - `REJECT` with evidence that the reviewer claim does not apply;
 - `DEFER` with a real non-blocking scope boundary and follow-up owner;
 - `ESCALATE` for unresolved correctness, security, architecture, product, or external-contract risk;
-- route to `debug`, `scope-triage`, or `plan-craft` when the current resolution path is inadequate.
+- route to `debug`, `scope-triage`, or `plan-crafting` when the current resolution path is inadequate.
 
 Do not use a bounded loop to force acceptance of a doubtful finding. A reviewer disagreement
 is resolved with code, contract, and test evidence; a material unresolved disagreement is
