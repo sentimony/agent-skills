@@ -243,6 +243,8 @@ def capture_delegated(sessions_file):
     if not sessions_file:
         return {'not_captured': 'no --delegated-sessions file'}
     label = '--delegated-sessions ' + str(sessions_file)
+    fields = ('session_id', 'task', 'family', 'model', 'effort',
+              'cli_session_id', 'state', 'alive')
     try:
         raw = Path(sessions_file).read_text(encoding='utf-8')
     except FileNotFoundError:
@@ -251,8 +253,6 @@ def capture_delegated(sessions_file):
         raise ValidationError(label + ': cannot read the file (' + exc.__class__.__name__ + ')')
     try:
         sessions = json.loads(raw)['sessions']
-        fields = ('session_id', 'task', 'family', 'model', 'effort',
-                  'cli_session_id', 'state', 'alive')
         if not isinstance(sessions, list):
             raise ValueError('sessions is not a list')
         return [{key: session[key] for key in fields} for session in sessions]

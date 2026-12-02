@@ -103,7 +103,7 @@ class SkillRefs(unittest.TestCase):
 
     def test_empty_or_malformed_catalog_is_an_error(self):
         for skills in ([], None, [''], [1]):
-            with self.subTest(skills=skills), tempfile.TemporaryDirectory() as temp:
+            with self.subTest(skills=skills):
                 with self.assertRaises(ValueError):
                     refs.skills_group({'groupings': [{'title': 'Skills', 'skills': skills}]}, 'bad.json')
 

@@ -34,7 +34,7 @@ and [migration from context-transfer](migration.md).
 4. Exclude secrets and private material, including secrets beyond the script's known
    patterns. Run `write <draft>` (add `--auto` when the draft has only the sections
    `Objective`, `Decisions`, `Failed approaches` and `Pending user decisions`: the script
-   fills the rest from facts or `None recorded.`) and report its checkpoint path, resume
+   fills the rest from facts or `None recorded.`; pass the same `--delegated-sessions <file>` as to `facts`, because `write` collects the facts again) and report its checkpoint path, resume
    prompt and the ready commands `/transfer-context resume <id>`
    (`$transfer-context resume <id>` for Codex) and the terminal forms
    `resume_command_terminal` and `resume_command_terminal_codex`. The script validates

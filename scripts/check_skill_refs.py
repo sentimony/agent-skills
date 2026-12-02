@@ -69,6 +69,8 @@ def read_snapshot(root):
         raise ValueError(f'{path}: no sources')
     for source in sources:
         skills = source.get('skills') if isinstance(source, dict) else None
+        if not all(isinstance(source.get(key), str) and source[key] for key in ('repo', 'commit')):
+            raise ValueError(f'{path}: a source has no repo or commit')
         if not isinstance(skills, list) or not skills or not all(isinstance(s, str) and s for s in skills):
             raise ValueError(f'{path}: a source has no skill names')
     return data

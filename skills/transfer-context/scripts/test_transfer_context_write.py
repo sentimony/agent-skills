@@ -31,8 +31,8 @@ class WriteTests(unittest.TestCase):
         return subprocess.run([sys.executable, ct.__file__, *args], capture_output=True,
                               text=True, check=check)
 
-    def sessions_file(self, content):
-        path = Path(self.tmp.name) / 'delegated.json'
+    def sessions_file(self, content, name='delegated.json'):
+        path = Path(self.tmp.name) / name
         path.write_text(content if isinstance(content, str) else json.dumps(content))
         return path
 
@@ -73,11 +73,13 @@ class WriteTests(unittest.TestCase):
         cases = {
             'missing': (str(missing), 'file not found'),
             'directory': (self.tmp.name, 'cannot read'),
-            'not json': (str(self.sessions_file('{not json')), 'invalid status JSON'),
-            'no sessions key': (str(self.sessions_file({'other': []})), 'invalid status JSON'),
-            'sessions not a list': (str(self.sessions_file({'sessions': 'x'})), 'invalid status JSON'),
-            'missing field': (str(self.sessions_file({'sessions': [{'session_id': 'a'}]})),
+            'not json': (str(self.sessions_file('{not json', 'a.json')), 'invalid status JSON'),
+            'no sessions key': (str(self.sessions_file({'other': []}, 'b.json')), 'invalid status JSON'),
+            'sessions not a list': (str(self.sessions_file({'sessions': 'x'}, 'c.json')), 'invalid status JSON'),
+            'missing field': (str(self.sessions_file({'sessions': [{'session_id': 'a'}]}, 'd.json')),
                               'invalid status JSON'),
+            'top level list': (str(self.sessions_file([], 'e.json')), 'invalid status JSON'),
+            'top level null': (str(self.sessions_file('null', 'f.json')), 'invalid status JSON'),
         }
         for name, (path, message) in cases.items():
             for command in ('facts', 'write'):
@@ -115,21 +117,28 @@ class WriteTests(unittest.TestCase):
 
     def test_old_checkpoints_still_validate_and_resume(self):
         # Checkpoints written before this change recorded a launcher reason or a session list.
+        listed = [dict(zip(self.FIELDS, ('id1', 'task1', 'claude', 'model1', 'medium', 'cli1', 'running', True)))]
         for reason in ('cross-agent launcher not installed next to this skill', 'no --host-context',
-                       'status timeout'):
+                       'status timeout', listed):
             with self.subTest(reason=reason):
-                store = Path(self.tmp.name) / ('old-' + str(abs(hash(reason))))
+                store = Path(self.tmp.name) / ('old-' + str(abs(hash(json.dumps(reason)))))
                 args = SimpleNamespace(**dict(vars(self.args), store=str(store)))
+                if isinstance(reason, list):
+                    args.delegated_sessions = str(self.sessions_file({'sessions': reason}, 'old.json'))
                 path = ct.write_checkpoint(self.draft, args)
-                meta, body = ct.parse_checkpoint(path.read_text())
-                self.assertIn('not_captured', meta['delegated_sessions'])
-                old = path.read_text().replace(meta['delegated_sessions']['not_captured'], reason)
-                path.write_text(old)
+                if isinstance(reason, str):
+                    text = path.read_text()
+                    old = text.replace('no --delegated-sessions file', reason)
+                    self.assertNotEqual(old, text)
+                    path.write_text(old)
+                meta = ct.parse_checkpoint(path.read_text())[0]
+                self.assertEqual(meta['delegated_sessions'],
+                                 reason if isinstance(reason, list) else {'not_captured': reason})
                 checked = json.loads(self.run_cli('validate', '--json', str(path)).stdout)
                 self.assertEqual(checked['errors'], [])
                 resumed = json.loads(self.run_cli('resume-check', '--json', '--repo', str(self.repo),
                                                   '--store', str(store), str(path)).stdout)
-                self.assertNotIn(resumed.get('status'), ('invalid', 'blocked'))
+                self.assertIn(resumed['verdict'], ('fresh', 'drifted'))
 
     def test_write_idempotent_and_previous(self):
         first = ct.write_checkpoint(self.draft, self.args)
