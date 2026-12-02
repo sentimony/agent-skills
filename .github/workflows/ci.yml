@@ -86,8 +86,12 @@ jobs:
           # Rule A: no skill names a current skill of another plugin. Rule B: request-review
           # and received-review name no other skill. transfer-context keeps its cross-agent
           # launcher dependency until it is separated (ihororlovskyi/skills-aiassist#241).
-          curl -fsSL https://raw.githubusercontent.com/sentimony/agentic-workflow/main/skills.sh.json -o "$RUNNER_TEMP/agentic-workflow.skills.sh.json"
-          curl -fsSL https://raw.githubusercontent.com/sentimony/cross-agent/main/skills.sh.json -o "$RUNNER_TEMP/cross-agent.skills.sh.json"
+          # The foreign catalogs come from main on purpose: a skill another plugin adds must
+          # start failing here. If a new name collides with a skill of this plugin, or the
+          # download fails after its retries, rerun the job; a deliberate, tracked exception
+          # goes through --allow SKILL:NAME.
+          curl -fsSL --retry 3 --retry-delay 2 https://raw.githubusercontent.com/sentimony/agentic-workflow/main/skills.sh.json -o "$RUNNER_TEMP/agentic-workflow.skills.sh.json"
+          curl -fsSL --retry 3 --retry-delay 2 https://raw.githubusercontent.com/sentimony/cross-agent/main/skills.sh.json -o "$RUNNER_TEMP/cross-agent.skills.sh.json"
           python scripts/check_skill_refs.py --root . \
             --foreign "$RUNNER_TEMP/agentic-workflow.skills.sh.json" \
             --foreign "$RUNNER_TEMP/cross-agent.skills.sh.json" \
