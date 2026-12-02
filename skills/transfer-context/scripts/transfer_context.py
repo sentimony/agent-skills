@@ -758,7 +758,7 @@ def resume_check(target, args):
     store = resolve_store(args)
     result = {'verdict': None, 'transfer_id': None, 'path': None,
               'drift': [], 'missing': [], 'candidates': [], 'unverified': [],
-              'resumed_from_other_worktree': None}
+              'resumed_from_other_worktree': None, 'reason': None}
     if target:
         name = str(target)
         path = store / (name + '.md') if re.fullmatch(r'\d{8}T\d{6}Z-[0-9a-f]{8}', name) else Path(name).expanduser().absolute()
@@ -778,9 +778,15 @@ def resume_check(target, args):
         errors += _secret_errors(raw)
         if errors:
             result['verdict'] = 'invalid'
+            result['reason'] = '; '.join(errors[:5])
             return result
-    except (ValidationError, UnicodeError, FileNotFoundError):
+    except FileNotFoundError:
+        result['verdict'] = 'not-found'
+        result['reason'] = 'no checkpoint file at ' + str(path)
+        return result
+    except (ValidationError, UnicodeError) as exc:
         result['verdict'] = 'invalid'
+        result['reason'] = str(exc) or type(exc).__name__
         return result
     result['transfer_id'] = meta['transfer_id']
     old = meta['project']

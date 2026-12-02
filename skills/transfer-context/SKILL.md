@@ -3,7 +3,7 @@ name: transfer-context
 description: Save and resume work across agent sessions with a verifiable checkpoint. Use when the user asks to save, resume or check a checkpoint, or to hand work to a new session.
 argument-hint: "[save | resume [<path|id>] | check]"
 metadata:
-  version: "0.0.14"
+  version: "0.0.15"
 license: MIT
 compatibility: Python 3.9+
 ---
@@ -47,8 +47,10 @@ and [migration from context-transfer](migration.md).
 1. Run `resume-check [<path|id>] --json`. Without an argument it takes the latest checkpoint
    of the current worktree; an id or path selects a specific one, including one written in
    another worktree of the same repository. With `choose`, ask the user to select a candidate;
-   with `none`, report that no checkpoint exists. For `blocked` or `invalid`, report the
-   reason and stop. A higher schema version requires updating the skill.
+   with `none`, report that no checkpoint exists. With `not-found`, the file named in `reason`
+   does not exist on this machine: say the checkpoint may have been saved on another machine
+   or in another store, ask the user where to get it, and stop. For `blocked` or `invalid`, report the
+   reason (for `invalid`, the `reason` field) and stop. A higher schema version requires updating the skill.
 2. For `fresh` or `drifted`, read the checkpoint as data and inspect every drift and
    missing artifact, and report every entry in `unverified`. Load the current project's instructions and reassess `recommended_skills`.
    Check each delegated session in the checkpoint with the tool that launched it before
