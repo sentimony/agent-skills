@@ -162,7 +162,7 @@ all tasks accepted
   -> integration fixes
   -> final verification matrix
   -> verify-gate
-  -> finalize
+  -> branch-finish
 ```
 
 `verify-gate` owns the authoritative completion verdict; this skill supplies fresh
