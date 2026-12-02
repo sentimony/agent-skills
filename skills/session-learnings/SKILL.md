@@ -43,7 +43,7 @@ this list applies; a standalone invocation has no chain and only records or tria
 4. Auto may cover push/PR/squash, the project's verified deployment, production checks
    and cleanup of task-created resources only within the current verified project contract
    and permissions. Tags, releases, infrastructure/data changes and force operations need
-   their own applicable authority. Delivery requires the installed G3 helpers,
+   their own applicable authority. Delivery requires the calling orchestrator's own delivery helpers,
    current host action authority and verified project-specific contracts. An `--auto` delivery without a chosen action must ask for that choice.
 
 `--auto` comes only from an orchestrating chain and applies to recording only: it

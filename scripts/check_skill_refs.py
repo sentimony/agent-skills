@@ -32,7 +32,11 @@ def skills_group(path):
     data = json.loads(Path(path).read_text('utf-8'))
     for group in data.get('groupings', []):
         if group.get('title') == 'Skills':
-            return list(group.get('skills', []))
+            skills = group.get('skills')
+            # An empty or malformed catalog would silently disable rule A for that plugin.
+            if not isinstance(skills, list) or not skills or not all(isinstance(s, str) and s for s in skills):
+                raise ValueError(f'{path}: "Skills" group has no skill names')
+            return list(skills)
     raise ValueError(f'{path}: no "Skills" group')
 
 
@@ -49,6 +53,7 @@ def patterns(name, markdown):
         r'(?:^|(?<=[\s(\[{"\'>,;:|=*_]))[/$]' + ns + n + edge,
         r'(?<![A-Za-z0-9_.-])skills/' + n + edge,
         r'\.\./' + n + r'/',
+        r'\[' + n + r'\]\(',
     ]
     if not markdown:
         forms.append(r'([\'"])' + n + r'\1')

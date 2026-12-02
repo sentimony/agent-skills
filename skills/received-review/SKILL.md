@@ -347,8 +347,9 @@ is in [resolution-loops.md](resolution-loops.md), `## Summary contract`.
 Do not present this summary as final completion evidence. Name the consequence of the pass by its type, never by a skill: `verification` (the fixes
 need fresh completion evidence on the new tree), `spec change` (a finding changes approved
 requirements), or `plan change` (a finding changes the plan or needs planning). A workflow
-index maps each type to the next step. Hand the finding records and resolution evidence on
-for completion verification.
+index maps each type to the next step. Hand the finding records and resolution evidence to the step the consequence names:
+completion verification for `verification`, scoping for `spec change`, planning for
+`plan change`.
 
 ## Composition boundaries
 

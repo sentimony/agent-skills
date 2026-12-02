@@ -202,7 +202,8 @@ Escalated or routed:
 Re-review required: <yes | no>
 Reason: <changed risk and scope>
 Consequence: <verification | spec change | plan change>
-Final verification: delegated to the completion verification
+Final verification: delegated to the completion verification (after the spec or plan
+  change when the consequence is one of those)
 ```
 
 The summary closes review findings for this workflow. The completion verification remains the

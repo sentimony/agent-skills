@@ -81,8 +81,9 @@ named owner.
 `received-review` names the kind of consequence of a resolution, not a skill. This index
 maps it:
 
-1. `verification` -> `verify-gate` (check the fixes on the new tree; `request-review` first
-   when a re-review is required).
+1. `verification` -> `verify-gate` (check the fixes on the new tree; the review skill that
+   produced the findings runs first when a re-review is required: the next `cross-review`
+   round, or `request-review`).
 2. `spec change` -> `scope-triage` (revisit the design decision; after a material fix to an
    approved spec it needs a new approval).
 3. `plan change` -> `plan-crafting` (revise the plan in place).

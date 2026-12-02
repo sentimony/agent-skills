@@ -42,7 +42,7 @@ class SkillRefs(unittest.TestCase):
         for text in ('Run `other-skill` next.', 'Run `/other-skill <plan>`.', 'Use $other-skill.',
                      'See ../other-skill/README.md.', 'Path skills/other-skill/x.',
                      'Set skill=/other-skill.', '```text\nrun other-skill --auto\n```',
-                     'Call **/other-skill** now.', 'Run `/some-plugin:other-skill <plan>`.',
+                     'Call **/other-skill** now.', 'See [other-skill](https://example.com/repo).', 'Run `/some-plugin:other-skill <plan>`.',
                      'Run /some-plugin:other-skill now.', 'Use $some-plugin:other-skill.', '1. Step:\n\n  ```text\n  run other-skill --auto\n  ```'):
             with self.subTest(text=text):
                 code, out = self.run_check({'skills/own/notes.md': text + '\n'})
@@ -75,6 +75,19 @@ class SkillRefs(unittest.TestCase):
                 code, out = self.run_check({'skills/own/SKILL.md': '# own\n\n' + text + '\n'}, isolated=['own'])
                 self.assertEqual(code, 1)
                 self.assertIn('rule B: names `pair`', out)
+
+    def test_rule_b_link_label_fails(self):
+        code, out = self.run_check({'skills/own/SKILL.md': '# own\n\nSee [pair](skills/pair/SKILL.md).\n'}, isolated=['own'])
+        self.assertEqual(code, 1)
+        self.assertIn('rule B: names `pair`', out)
+
+    def test_empty_or_malformed_catalog_is_an_error(self):
+        for skills in ([], None, [''], [1]):
+            with self.subTest(skills=skills), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / 'bad.json'
+                path.write_text(json.dumps({'groupings': [{'title': 'Skills', 'skills': skills}]}), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    refs.skills_group(path)
 
     def test_rule_b_clean_passes(self):
         files = {'skills/own/SKILL.md': '# own\n\nThis is `own`; pair the results.\n'}

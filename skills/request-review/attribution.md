@@ -4,16 +4,8 @@ This skill is an original workflow informed by the review, feedback, subagent or
 and verification skills in obra/superpowers. It is not a copy of an upstream skill.
 
 The upstream material was inspected at commit b36e0829c6d0140e93cfef2ca599b1b07d4a7797
-(release v6.3.0, 2026-08-12):
-
-- requesting-code-review:
-  https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/requesting-code-review
-- receiving-code-review:
-  https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/receiving-code-review
-- subagent-driven-development:
-  https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/subagent-driven-development
-- verification-before-completion:
-  https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/verification-before-completion
+(release v6.3.0, 2026-08-12), in its skills directory:
+https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills
 
 Retained ideas:
 
