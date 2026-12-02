@@ -14,6 +14,11 @@ no tag and is part of `0.0.51`), and each skill's versions count its own
 2. `transfer-context` 0.0.15: `resume-check` reports `not-found` for a missing checkpoint file and a `reason` for `invalid` (ihororlovskyi/skills-aiassist#254).
 3. `cross-review` 0.0.23: step 8 reports fixes that no reviewer saw, lets a zero-findings goal override **Skip**, and stops recurring findings with a design decision (ihororlovskyi/skills-aiassist#239, #253).
 
+### Fixed
+
+1. `skills-workflow` 0.0.1: the `description` is quoted, so the frontmatter parses as YAML and `gh skill publish` accepts the skill; the text is unchanged and the skill, not published before, keeps its version.
+2. README: the version column shows `cross-review` 0.0.23, `gh-switch` 0.0.16 and `transfer-context` 0.0.15, and the Antigravity install command names `v0.0.121`.
+
 ## [0.0.120] - 2026-12-02
 
 ### Added

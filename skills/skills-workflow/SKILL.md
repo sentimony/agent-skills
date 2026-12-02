@@ -1,6 +1,6 @@
 ---
 name: skills-workflow
-description: Indexes the skills plugin workflow (skillflow): which skill follows which from request to merged branch, where each verdict goes next, and which skill each review consequence type leads to. Use when asked which skill comes next in the skills workflow, in what order its skills run, or where a verify-gate verdict, a review result or a consequence type goes. Not for running a stage or for the order of skills outside this plugin.
+description: "Indexes the skills plugin workflow (skillflow): which skill follows which from request to merged branch, where each verdict goes next, and which skill each review consequence type leads to. Use when asked which skill comes next in the skills workflow, in what order its skills run, or where a verify-gate verdict, a review result or a consequence type goes. Not for running a stage or for the order of skills outside this plugin."
 metadata:
   version: "0.0.1"
 license: MIT
