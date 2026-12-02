@@ -2,7 +2,7 @@
 name: plan-crafting
 description: Multi-step implementation plan from an approved design or settled requirements. Use when a plan is needed before code changes.
 metadata:
-  version: "0.0.33"
+  version: "0.0.34"
 license: MIT
 ---
 
@@ -166,7 +166,7 @@ Stage only the files listed in this task's **Files** block. Never `git add -A` o
 When an expected output follows from a formatting rule (aligned tables, indentation, hashes,
 serialization), compute it with a throwaway script or by running the existing code, never by
 hand. Mark such a value `computed by script` with the command that reproduces it. A value that
-could not be computed is marked `verify during execution`.
+could not be computed is marked `confirm during execution`.
 
 Browser automation scripts in a plan (Playwright and similar) are drafts: the executor refines selectors against the live page during execution, because overlays, menus, and portals change what a locator sees.
 

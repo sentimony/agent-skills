@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.27] - 2026-12-02 - [0.0.120]
+
+### Changed
+
+1. The mention of another plugin's skill as a trigger phrase is removed, and a recorded execution mode named implement is read as a mode name, not as a skill (the recorded names `implement` and `plan-execution` keep working) (ihororlovskyi/skills-aiassist#241).
+
 ## [0.0.26] - 2026-12-02 - [0.0.119]
 
 ### Changed

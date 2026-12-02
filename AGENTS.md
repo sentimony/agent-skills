@@ -40,6 +40,7 @@ A public collection of agent skills, published on
 | `agent-browser-debug` | slash-only: testing or debugging a local web app with agent-browser |
 | `session-learnings` | session pitfalls or corrections should reach future agents, or accumulated notes need triage |
 | `transfer-context` | saving, resuming or checking a checkpoint to hand work to a new session |
+| `skills-workflow` | asking which skill of this plugin comes next, in what order they run, or where a verdict or review consequence goes |
 
 The `description` in each `SKILL.md` is the authoritative trigger; this table is a map.
 

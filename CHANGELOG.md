@@ -6,6 +6,18 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.120] - 2026-12-02
+
+### Added
+
+1. `skills-workflow` 0.0.1: an index of the skills plugin workflow (skillflow), with the order of the skills, a transition table and the mapping of review consequence types to skills. The README section "Agentic Workflow" is now "Skills Workflow" (ihororlovskyi/skills-aiassist#241).
+2. `scripts/check_skill_refs.py` and its test: CI fails when a skill names a current skill of another plugin, and when `request-review` or `received-review` names any other skill. `transfer-context` is waived for `cross-agent` until its launcher dependency is separated (ihororlovskyi/skills-aiassist#241).
+
+### Changed
+
+1. Skills of this plugin no longer name or depend on skills of the `agentflow` and `cross-agent` plugins: `debug` 0.0.26, `doc-preview` 0.0.13, `inline-plan-dev` 0.0.27, `parallel-agents` 0.0.22, `plan-crafting` 0.0.34, `session-learnings` 0.0.22, `subagents-implement` 0.0.29, `tdd` 0.0.22 and `worktree-isolation` 0.0.19.
+2. `request-review` 0.0.19 and `received-review` 0.0.23 name no other skill and work as independent skills; `received-review` names the consequence of a resolution by type (`verification`, `spec change`, `plan change`) instead of a skill.
+
 ## [0.0.119] - 2026-12-02
 
 ### Changed

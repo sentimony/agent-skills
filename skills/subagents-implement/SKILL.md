@@ -2,7 +2,7 @@
 name: subagents-implement
 description: Plan execution through coordinated subagents - delegation, review, verification, integration. Use when executing an existing plan via subagents, including resuming interrupted orchestration. Not for inline execution (inline-plan-dev) or unrelated parallel investigations.
 metadata:
-  version: "0.0.28"
+  version: "0.0.29"
 license: MIT
 ---
 
@@ -239,7 +239,7 @@ trains the controller to skip verification entirely. Procedure and examples are 
 [verification-and-completion.md](verification-and-completion.md).
 
 The controller alone writes the plan's execution record and `state.json`. An implementer
-never edits them, even when a skill it runs (such as `verify`) asks for a record line: it
+never edits them, even when a skill it runs (such as a verification skill) asks for a record line: it
 returns the line in its report and the controller adds it after accepting the task.
 
 For user-facing interface tasks, include `frontend-craft`
