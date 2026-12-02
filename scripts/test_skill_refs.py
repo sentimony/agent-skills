@@ -77,7 +77,7 @@ class SkillRefs(unittest.TestCase):
                 self.assertIn('rule B: names `pair`', out)
 
     def test_rule_b_link_label_fails(self):
-        code, out = self.run_check({'skills/own/SKILL.md': '# own\n\nSee [pair](skills/pair/SKILL.md).\n'}, isolated=['own'])
+        code, out = self.run_check({'skills/own/SKILL.md': '# own\n\nSee [pair](https://example.com/x).\n'}, isolated=['own'])
         self.assertEqual(code, 1)
         self.assertIn('rule B: names `pair`', out)
 

@@ -42,8 +42,8 @@ named owner.
 | `scope-triage` | Route C, design or saved spec not yet approved | none: awaiting the user's approval |
 | `scope-triage` | Route B with a policy or product question open | none: awaiting the user's decision |
 | `scope-triage` | Route C, saved spec approved | `plan-crafting` |
-| `scope-triage` | Route A or B, behavior change | `tdd`, then `request-review` when the risk warrants it, else `verify-gate` |
 | `scope-triage` | Route A or B, known bug | `debug`, then the same step as a behavior change |
+| `scope-triage` | Route A or B, behavior change with no bug to explain | `tdd`, then `request-review` when the risk warrants it, else `verify-gate` |
 | `plan-crafting` | spec is a draft, or the plan choice is ambiguous | none: awaiting the user |
 | `plan-crafting` | approved spec needs a material change | `scope-triage` |
 | `plan-crafting` | plan saved against a spec, automatic plan review available | `cross-review` in plan mode |
@@ -65,7 +65,9 @@ named owner.
 | `received-review` | consequence `verification` | `verify-gate` |
 | `received-review` | consequence `spec change` | `scope-triage` |
 | `received-review` | consequence `plan change` | `plan-crafting` |
-| `verify-gate` | BLOCKED, or INCOMPLETE VERIFICATION | none: awaiting the owner named in the report |
+| `verify-gate` | BLOCKED | none: awaiting the owner named in the report |
+| `verify-gate` | INCOMPLETE VERIFICATION, other verification can still proceed | the active executor, `inline-plan-dev` or `subagents-implement`, then `verify-gate` again |
+| `verify-gate` | INCOMPLETE VERIFICATION, an external obstacle leaves the rest open | none: awaiting the owner named in the report |
 | `verify-gate` | FAIL, the retry bound reached | none: awaiting the user |
 | `verify-gate` | FAIL, an understood defect | the active executor, `inline-plan-dev` or `subagents-implement` |
 | `verify-gate` | FAIL, unknown cause | `debug` |
