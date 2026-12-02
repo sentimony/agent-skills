@@ -146,8 +146,8 @@ under section 2 before implementing.
 **Execute inline.** The current agent does the work. Follow the task's steps where they
 still hold, adapt them where reality moved, and keep the acceptance criteria fixed.
 
-**Per-task cross-review (optional).** Only when the user asks to run the plan "with
-`cross-review`", each task is followed by one independent review:
+**Per-task cross-review (optional).** Only when the user asks to run the plan with one independent
+review per task, for example "with `cross-review`" or "with another agent CLI", each task is followed by one independent review:
 after the task's commit, one read-only reviewer from `cross-review` reviews that commit,
 and `received-review` dispositions its findings before the next task starts. Execution
 stays inline. Do not enable the mode on your own and do not infer it from `cross-review`

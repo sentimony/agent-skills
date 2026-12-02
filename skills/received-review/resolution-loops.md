@@ -201,6 +201,7 @@ Escalated or routed:
 
 Re-review required: <yes | no>
 Reason: <changed risk and scope>
+Consequence: <verification | spec change | plan change>
 Final verification: delegated to the completion verification
 ```
 

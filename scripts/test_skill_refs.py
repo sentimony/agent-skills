@@ -42,7 +42,8 @@ class SkillRefs(unittest.TestCase):
         for text in ('Run `other-skill` next.', 'Run `/other-skill <plan>`.', 'Use $other-skill.',
                      'See ../other-skill/README.md.', 'Path skills/other-skill/x.',
                      'Set skill=/other-skill.', '```text\nrun other-skill --auto\n```',
-                     'Call **/other-skill** now.', '1. Step:\n\n  ```text\n  run other-skill --auto\n  ```'):
+                     'Call **/other-skill** now.', 'Run `/some-plugin:other-skill <plan>`.',
+                     'Run /some-plugin:other-skill now.', 'Use $some-plugin:other-skill.', '1. Step:\n\n  ```text\n  run other-skill --auto\n  ```'):
             with self.subTest(text=text):
                 code, out = self.run_check({'skills/own/notes.md': text + '\n'})
                 self.assertEqual(code, 1)
@@ -67,6 +68,13 @@ class SkillRefs(unittest.TestCase):
         code, out = self.run_check({'skills/own/SKILL.md': '# own\n\nThen run `pair`.\n'}, isolated=['own'])
         self.assertEqual(code, 1)
         self.assertIn('rule B: names `pair`', out)
+
+    def test_rule_b_namespaced_violation_fails(self):
+        for text in ('Run `/skills:pair`.', 'Then /skills:pair now.'):
+            with self.subTest(text=text):
+                code, out = self.run_check({'skills/own/SKILL.md': '# own\n\n' + text + '\n'}, isolated=['own'])
+                self.assertEqual(code, 1)
+                self.assertIn('rule B: names `pair`', out)
 
     def test_rule_b_clean_passes(self):
         files = {'skills/own/SKILL.md': '# own\n\nThis is `own`; pair the results.\n'}

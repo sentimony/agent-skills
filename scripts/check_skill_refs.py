@@ -11,7 +11,8 @@ An exception is a named pair, --allow SKILL:NAME: SKILL may still name NAME. It 
 temporary waiver for a known dependency and always carries a tracking issue in CI.
 
 Only reference forms count: a backtick span that starts with the name (optionally after
-/ or $), /<name> and $<name> after whitespace or punctuation, skills/<name>, ../<name>/,
+/ or $, with an optional plugin namespace as in /plugin:<name>), /<name> and $<name> (also
+with a namespace) after whitespace or punctuation, skills/<name>, ../<name>/,
 in non-Markdown files a quoted string equal to the name, and in a Markdown fenced block a
 hyphenated name as a standalone token. Plain prose words such as
 debug or verify are not references. CHANGELOG.md files are history and are skipped.
@@ -42,9 +43,10 @@ def own_skills(root):
 def patterns(name, markdown):
     n = re.escape(name)
     edge = r'(?![A-Za-z0-9_-])'
+    ns = r'(?:[A-Za-z0-9_-]+:)?'
     forms = [
-        r'`[/$]?' + n + r'(?:[ \t\[][^`\n]*)?`',
-        r'(?:^|(?<=[\s(\[{"\'>,;:|=*_]))[/$]' + n + edge,
+        r'`(?:[/$]' + ns + r')?' + n + r'(?:[ \t\[][^`\n]*)?`',
+        r'(?:^|(?<=[\s(\[{"\'>,;:|=*_]))[/$]' + ns + n + edge,
         r'(?<![A-Za-z0-9_.-])skills/' + n + edge,
         r'\.\./' + n + r'/',
     ]

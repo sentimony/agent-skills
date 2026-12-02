@@ -54,13 +54,14 @@ named owner.
 | `inline-plan-dev`, `subagents-implement` | a task needs a material change to the approved spec | `scope-triage` |
 | `inline-plan-dev`, `subagents-implement` | a failure with an unknown cause | `debug`, then back to the same task |
 | `inline-plan-dev`, `subagents-implement` | all tasks done | `request-review` or `cross-review` in implementation mode |
-| `cross-review` | reviewer unavailable | `request-review` |
-| `cross-review`, `request-review` | review incomplete or independence degraded | none: the gap is reported and the review requirement stays open |
+| `cross-review` | plan review unavailable or incomplete | the plan handoff continues: the execution choice |
+| `cross-review` | implementation review unavailable or incomplete | `request-review` |
+| `request-review` | independence degraded (the same implementer) | none: the gap is reported and the review requirement stays open |
 | `cross-review`, `request-review` | findings, or a plan review with findings | `received-review` |
 | `cross-review` | clean review of a plan | `inline-plan-dev` or `subagents-implement`, as chosen |
 | `cross-review`, `request-review` | clean review of an implementation | `verify-gate` |
 | `received-review` | an escalated finding, or the round limit stopped | none: awaiting the user |
-| `received-review` | consequence `verification`, re-review required | `request-review` on the changed scope |
+| `received-review` | consequence `verification`, re-review required | the review skill that produced the findings, on the changed scope (the next `cross-review` round, or `request-review`) |
 | `received-review` | consequence `verification` | `verify-gate` |
 | `received-review` | consequence `spec change` | `scope-triage` |
 | `received-review` | consequence `plan change` | `plan-crafting` |
