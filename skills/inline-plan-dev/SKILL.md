@@ -2,7 +2,7 @@
 name: inline-plan-dev
 description: Task-by-task execution of an existing plan in the current session, with plan drift handling and verification. Use when executing a plan directly, including resuming interrupted execution. Not for subagent-driven execution (subagents-implement).
 metadata:
-  version: "0.0.26"
+  version: "0.0.27"
 license: MIT
 ---
 
@@ -39,7 +39,7 @@ Once the user chose inline execution, execution stays inline until the user expl
 Read any explicit `Execution mode` field or recorded choice on start and resume. A recorded mode
 is history, not permission to execute in a new conversation: proceed when the user has requested
 execution or resumption in the current conversation. An explicit current invocation of
-`inline-plan-dev` for this plan selects inline mode, even when the recorded mode differs. A recorded `implement` or `plan-execution` is this skill's other name. Before
+`inline-plan-dev` for this plan selects inline mode, even when the recorded mode differs. A recorded mode named implement or `plan-execution` is this skill's other name. Before
 switching an in-progress plan, reconcile the prior controller's state, active workers, worktrees,
 and unfinished task changes with the plan and Git; do not dispatch or edit a task while another
 live worker owns it. If another worker is active, continue only independent safe work or report
@@ -147,7 +147,7 @@ under section 2 before implementing.
 still hold, adapt them where reality moved, and keep the acceptance criteria fixed.
 
 **Per-task cross-review (optional).** Only when the user asks to run the plan "with
-`cross-agent`" or "with `cross-review`", each task is followed by one independent review:
+`cross-review`", each task is followed by one independent review:
 after the task's commit, one read-only reviewer from `cross-review` reviews that commit,
 and `received-review` dispositions its findings before the next task starts. Execution
 stays inline. Do not enable the mode on your own and do not infer it from `cross-review`

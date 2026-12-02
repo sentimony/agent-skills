@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each heading ends with the repository release that shipped the version.
 
+## [0.0.13] - 2026-12-02 - [0.0.120]
+
+### Changed
+
+1. The browser check fixture no longer uses another plugin's skill name as sample data (ihororlovskyi/skills-aiassist#241).
+
 ## [0.0.12] - 2026-11-21 - [0.0.115]
 
 ### Changed

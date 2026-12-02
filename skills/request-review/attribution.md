@@ -30,7 +30,7 @@ Changed for this skill:
 - the target model explicitly covers committed ranges and current working trees;
 - selected untracked files and content identities are part of a working-tree boundary;
 - requirements, scope, quality, risk, evidence, and gaps are explicit brief fields;
-- review output is handed to received-review without fixing or disposition;
+- review output is handed to the findings handler without fixing or disposition;
 - stale reviews and idempotent reuse are tied to a target fingerprint;
 - harness capabilities are detected and degraded gracefully.
 
