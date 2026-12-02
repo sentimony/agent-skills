@@ -11,7 +11,8 @@ no tag and is part of `0.0.51`), and each skill's versions count its own
 ### Added
 
 1. `skills-workflow` 0.0.1: an index of the skills plugin workflow (skillflow), with the order of the skills, a transition table and the mapping of review consequence types to skills. The README section "Agentic Workflow" is now "Skills Workflow" (ihororlovskyi/skills-aiassist#241).
-2. `scripts/check_skill_refs.py` and its test: CI fails when a skill names a current skill of another plugin, and when `request-review` or `received-review` names any other skill. `transfer-context` is waived for `cross-agent` until its launcher dependency is separated (ihororlovskyi/skills-aiassist#241).
+2. `scripts/check_skill_refs.py` and its test: CI fails when a skill names a current skill of another plugin, and when `request-review` or `received-review` names any other skill. The foreign names come from the committed snapshot `scripts/foreign-skills.json` (source commits and date), so the check needs no network; a separate step compares the snapshot with the live `main` of both sources and only warns (ihororlovskyi/skills-aiassist#241, #264).
+3. `transfer-context` 0.0.14 no longer depends on the `cross-agent` launcher: delegated sessions come from a file given with `--delegated-sessions <file>`, and the CI waiver for `transfer-context` is removed.
 
 ### Changed
 

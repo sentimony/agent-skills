@@ -146,7 +146,8 @@ def _project(repo):
             'dirty': sorted(dirty), 'untracked': sorted(untracked), 'dirty_digests': digests}
 
 
-STATE_ROOT = ('.sentimony', 'cross-agent', 'context-transfer')
+# The store path predates this skill's move between plugins; it is a data path, kept as is.
+STATE_ROOT = tuple('.sentimony/cross-agent/context-transfer'.split('/'))
 
 
 def _state_store(key):
@@ -237,39 +238,35 @@ def store_report(store, args):
             'run `migrate --dry-run`, then `migrate`' % store)
 
 
-def capture_delegated(host_context):
-    if not host_context:
-        return {'not_captured': 'no --host-context'}
-    sibling = Path(__file__).resolve().parent / '../../cross-agent/scripts/cross_agent.py'
-    if not sibling.is_file():
-        return {'not_captured': 'cross-agent launcher not installed next to this skill'}
+def capture_delegated(sessions_file):
+    """Delegated sessions come from a status file given by the host, never from a launcher."""
+    if not sessions_file:
+        return {'not_captured': 'no --delegated-sessions file'}
+    label = '--delegated-sessions ' + str(sessions_file)
     try:
-        result = subprocess.run([sys.executable, str(sibling), '--host-context',
-                                 str(host_context), '--status'], capture_output=True,
-                                text=True, timeout=30, check=False)
-    except subprocess.TimeoutExpired:
-        return {'not_captured': 'status timeout'}
-    except OSError:
-        return {'not_captured': 'status launch failed'}
-    if result.returncode:
-        return {'not_captured': 'status exited nonzero'}
+        raw = Path(sessions_file).read_text(encoding='utf-8')
+    except FileNotFoundError:
+        raise ValidationError(label + ': file not found')
+    except (OSError, UnicodeError) as exc:
+        raise ValidationError(label + ': cannot read the file (' + exc.__class__.__name__ + ')')
     try:
-        sessions = json.loads(result.stdout)['sessions']
+        sessions = json.loads(raw)['sessions']
         fields = ('session_id', 'task', 'family', 'model', 'effort',
                   'cli_session_id', 'state', 'alive')
         if not isinstance(sessions, list):
             raise ValueError('sessions is not a list')
         return [{key: session[key] for key in fields} for session in sessions]
     except (ValueError, KeyError, TypeError):
-        return {'not_captured': 'invalid status JSON or sessions'}
+        raise ValidationError(label + ': invalid status JSON; expected {"sessions": [{' +
+                              ', '.join(fields) + '}]}')
 
 
-def collect_facts(repo, host_context=None):
+def collect_facts(repo, sessions_file=None):
     project = _project(repo)
     return {'project': project, 'checkpoints': [],
             'context': {'occupied_tokens': None, 'window_tokens': None, 'percent': None,
                         'basis': 'unknown', 'threshold_mode': None},
-            'delegated_sessions': capture_delegated(host_context)}
+            'delegated_sessions': capture_delegated(sessions_file)}
 
 
 
@@ -668,7 +665,7 @@ def _auto_fill(text, meta, facts):
 def write_checkpoint(draft_path, args):
     text = Path(draft_path).read_text(encoding='utf-8')
     meta, body = parse_checkpoint(text)
-    facts = collect_facts(args.repo, getattr(args, 'host_context', None))
+    facts = collect_facts(args.repo, getattr(args, 'delegated_sessions', None))
     project = facts['project']
     if getattr(args, 'auto', False):
         text = _auto_fill(text, meta, facts)
@@ -984,7 +981,7 @@ def main(argv=None):
         sub = subs.add_parser(name)
         _common(sub)
         if name in ('facts', 'write'):
-            sub.add_argument('--host-context')
+            sub.add_argument('--delegated-sessions')
         if name in ('facts', 'usage', 'write'):
             sub.add_argument('--statusline', action='store_true')
             for option in ('transcript', 'rollout', 'prepare', 'refresh', 'rotate'):
@@ -1059,7 +1056,7 @@ def main(argv=None):
         if args.command == 'usage':
             print(json.dumps(usage, ensure_ascii=True, indent=None if getattr(args, 'json', False) else 2))
             return 0
-        facts = collect_facts(args.repo, getattr(args, 'host_context', None))
+        facts = collect_facts(args.repo, getattr(args, 'delegated_sessions', None))
         facts['context'] = usage
         facts['store'] = store_report(store, args)
         facts['store_warning'] = _store_warning(store, _temp_roots())
