@@ -1,6 +1,6 @@
 ---
 name: subagents-implement
-description: Plan execution through coordinated subagents - delegation, review, verification, integration. Use when executing an existing plan via subagents, including resuming interrupted orchestration. Not for inline execution (implement) or unrelated parallel investigations.
+description: Plan execution through coordinated subagents - delegation, review, verification, integration. Use when executing an existing plan via subagents, including resuming interrupted orchestration. Not for inline execution (inline-plan-dev) or unrelated parallel investigations.
 metadata:
   version: "0.0.28"
 license: MIT
