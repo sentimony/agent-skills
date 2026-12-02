@@ -240,8 +240,10 @@ def store_report(store, args):
 
 def capture_delegated(sessions_file):
     """Delegated sessions come from a status file given by the host, never from a launcher."""
-    if not sessions_file:
+    if sessions_file is None:
         return {'not_captured': 'no --delegated-sessions file'}
+    if not str(sessions_file).strip():
+        raise ValidationError('--delegated-sessions: the file path is empty')
     label = '--delegated-sessions ' + str(sessions_file)
     fields = ('session_id', 'task', 'family', 'model', 'effort',
               'cli_session_id', 'state', 'alive')

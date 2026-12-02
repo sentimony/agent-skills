@@ -64,11 +64,15 @@ def live_source(repo):
 def read_snapshot(root):
     path = root / SNAPSHOT
     data = json.loads(path.read_text('utf-8'))
+    if not isinstance(data, dict):
+        raise ValueError(f'{path}: not an object')
     sources = data.get('sources')
     if not isinstance(sources, list) or not sources:
         raise ValueError(f'{path}: no sources')
     for source in sources:
-        skills = source.get('skills') if isinstance(source, dict) else None
+        if not isinstance(source, dict):
+            raise ValueError(f'{path}: a source is not an object')
+        skills = source.get('skills')
         if not all(isinstance(source.get(key), str) and source[key] for key in ('repo', 'commit')):
             raise ValueError(f'{path}: a source has no repo or commit')
         if not isinstance(skills, list) or not skills or not all(isinstance(s, str) and s for s in skills):

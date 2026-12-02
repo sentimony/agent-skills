@@ -72,6 +72,7 @@ class WriteTests(unittest.TestCase):
         missing = Path(self.tmp.name) / 'absent.json'
         cases = {
             'missing': (str(missing), 'file not found'),
+            'empty path': ('', 'path is empty'),
             'directory': (self.tmp.name, 'cannot read'),
             'not json': (str(self.sessions_file('{not json', 'a.json')), 'invalid status JSON'),
             'no sessions key': (str(self.sessions_file({'other': []}, 'b.json')), 'invalid status JSON'),

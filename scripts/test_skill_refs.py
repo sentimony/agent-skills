@@ -160,7 +160,10 @@ class Snapshot(unittest.TestCase):
         self.assertIn('rule A: names `gone-skill`', out)
 
     def test_missing_or_empty_snapshot_is_an_error(self):
-        for content in (None, '{}', json.dumps({'sources': [{'repo': 'x', 'commit': SHA_A, 'skills': []}]})):
+        shapes = ('[]', '{}', '{"sources": [null]}', '{"sources": ["x"]}',
+                  json.dumps({'sources': [{'repo': 'x', 'commit': SHA_A, 'skills': []}]}),
+                  json.dumps({'sources': [{'skills': ['a']}]}))
+        for content in (None,) + shapes:
             with self.subTest(content=content), contextlib.redirect_stderr(io.StringIO()):
                 path = self.repo / 'scripts/foreign-skills.json'
                 if content is None:
@@ -191,10 +194,12 @@ class Snapshot(unittest.TestCase):
         self.assertIn('unavailable', out)
 
     def test_compare_with_unreadable_snapshot_still_succeeds(self):
-        (self.repo / 'scripts/foreign-skills.json').write_text('{broken', encoding='utf-8')
-        code, out = run_main(['--root', str(self.repo), '--compare-snapshot'])
-        self.assertEqual(code, 0)
-        self.assertIn('::warning', out)
+        for content in ('{broken', '[]', '{"sources": [null]}'):
+            with self.subTest(content=content):
+                (self.repo / 'scripts/foreign-skills.json').write_text(content, encoding='utf-8')
+                code, out = run_main(['--root', str(self.repo), '--compare-snapshot'])
+                self.assertEqual(code, 0)
+                self.assertIn('::warning', out)
 
     def test_update_writes_names_commits_and_date(self):
         sources = {'sentimony/agentic-workflow': (SHA_B, ['new-skill', 'other-skill']),
