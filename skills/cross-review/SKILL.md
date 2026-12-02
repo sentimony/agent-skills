@@ -1,6 +1,6 @@
 ---
 name: cross-review
-description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-crafting, implement, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
+description: Independent read-only review by other agent CLIs, by default the opposite one (Codex or Claude Code) plus Antigravity. Use when a plan or finished implementation needs a second opinion from another agent, or plan-crafting, inline-plan-dev, or subagents-implement reach their cross-review step. Same-host review is request-review; deciding on findings is received-review; not for spec or per-task review.
 metadata:
   version: "0.0.22"
 license: MIT
