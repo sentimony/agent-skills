@@ -6,6 +6,14 @@ has its own `CHANGELOG.md` and `metadata.version`. Numbering restarted at
 no tag and is part of `0.0.51`), and each skill's versions count its own
 `CHANGELOG` entries from `0.0.1`.
 
+## [0.0.121] - 2026-12-02
+
+### Changed
+
+1. `gh-switch` 0.0.16: the migration hint and `--migrate` output name the project's `--cwd`, and an unreadable `git remote -v` stops the github.com check instead of skipping the switch (ihororlovskyi/skills-aiassist#252, #169).
+2. `transfer-context` 0.0.15: `resume-check` reports `not-found` for a missing checkpoint file and a `reason` for `invalid` (ihororlovskyi/skills-aiassist#254).
+3. `cross-review` 0.0.23: step 8 reports fixes that no reviewer saw, lets a zero-findings goal override **Skip**, and stops recurring findings with a design decision (ihororlovskyi/skills-aiassist#239, #253).
+
 ## [0.0.120] - 2026-12-02
 
 ### Added
